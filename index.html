@@ -188,6 +188,12 @@ body.demo .guide{display:none}
 .stat div{flex:1;background:var(--wh);border:2px solid var(--ink);border-radius:12px;padding:6px 10px;font-weight:700;font-size:13.5px;color:var(--mut)}
 .stat div b{display:block;font-size:22px;color:var(--ink)}
 .card.m{background:var(--ink);color:var(--wh)}
+/* Fragen als Schreibblock (Frank 20.12.): weiß, sanfte Linien unter jeder Zeile, Randlinie, Ringlöcher oben */
+.card.q{--ln:#c9dbea;background:var(--wh) linear-gradient(90deg,transparent 30px,rgba(255,92,122,.35) 30px 31.5px,transparent 31.5px);padding:26px 16px 14px 42px;transform:rotate(1deg)}
+.card.q::after{content:"";position:absolute;top:6px;left:18px;right:18px;height:14px;background:radial-gradient(circle,var(--co) 4px,var(--ink) 4.5px 6px,transparent 6.5px) center/24px 14px repeat-x}
+.card.back::after{display:none}
+.card.q .ctext{line-height:1.3;background:repeating-linear-gradient(to bottom,transparent 0 calc(1lh - 2px),var(--ln) calc(1lh - 2px) 1lh);margin-left:-42px;margin-right:-16px;padding:0 16px 0 42px}
+.card.q .ctype{color:var(--mut)}
 .card.m .ctype,.card.m .pts{color:var(--pk)}
 .ctype{display:flex;justify-content:space-between;gap:8px;font-size:13.5px;font-weight:800;color:var(--mut)}
 .ctext{font-weight:800;font-size:24px;line-height:1.16;letter-spacing:-.01em;margin:5px 0 6px}
@@ -295,9 +301,9 @@ function lp(a,b){return couple()?2:Math.min(S.want[a+">"+b]??0,S.want[b+">"+a]??
 // K7 (Frank 20.12.): Wer trägt an der berührten Stelle Unterwäsche? Po und Intimbereich alle, Brust und Nippel nur Frauen.
 // "B" = Stelle an {B}, "A" = an {A} (Szenen mit ↔), "" = keine Unterwäsche im Spiel. Geschlecht offen (undefined) zählt als ja.
 const UWG=["Brust","Nippel","Po","Intimbereich"];
-function uwRole(t,gA,gB){
+function uwRole(t,gA,gB,plus){   // plus: in Spicy+ wird am Po nicht nach Unterwäsche gefragt (Frank 20.12.)
   if(!t.bonus)return"";const r=new Set();
-  t.tab.forEach(x=>{const a=x.startsWith("a:"),g=a?x.slice(2):x;if(UWG.includes(g)&&(g==="Po"||g==="Intimbereich"||(a?gA:gB)!=="m"))r.add(a?"A":"B")});
+  t.tab.forEach(x=>{const a=x.startsWith("a:"),g=a?x.slice(2):x;if(UWG.includes(g)&&!(plus&&g==="Po")&&(g==="Po"||g==="Intimbereich"||(a?gA:gB)!=="m"))r.add(a?"A":"B")});
   return r.has("B")?"B":r.has("A")?"A":"";
 }
 const gAll=l=>l.length&&l.every(i=>gOf(i)==="m")?"m":undefined;
@@ -630,7 +636,7 @@ function lvlMenu(){
 function ask(auto){
   const g=S.g,toPlus=g.L===3&&!g.plus;
   modal(toPlus
-    ?`<img class="stk" src="${IMG.p}" alt="" style="width:72px;height:72px"><h2>Bereit für Spicy+?</h2><p>${auto?"Ihr spielt schon eine Weile Spicy. ":""}Ab jetzt gibt es <b>+1 Punkt für beide</b>, wenn eine Aufgabe an Brust, Po oder Intimbereich ohne Unterwäsche erfüllt wird. Wer berührt wird, entscheidet.</p><button class="btn pri" data-a="goPlus">Ja, weiter zu Spicy+</button><button class="btn" data-a="close">Noch nicht</button>`
+    ?`<img class="stk" src="${IMG.p}" alt="" style="width:72px;height:72px"><h2>Bereit für Spicy+?</h2><p>${auto?"Ihr spielt schon eine Weile Spicy. ":""}Ab jetzt gibt es <b>+1 Punkt für beide</b>, wenn eine Aufgabe an Brust oder Intimbereich ohne Unterwäsche erfüllt wird. Wer berührt wird, entscheidet.</p><button class="btn pri" data-a="goPlus">Ja, weiter zu Spicy+</button><button class="btn" data-a="close">Noch nicht</button>`
     :`<img class="stk" src="${IMG.m}" alt="" style="width:72px;height:72px"><h2>Zur Mystery-Runde?</h2><p>${auto?"Ihr spielt diese Stufe schon eine Weile. ":""}Jede Person ist einmal dran. Danach ${g.L<S.max?"geht es in die nächste Stufe":"kommt die Siegerehrung"}.</p><button class="btn pri" data-a="mystery">Mystery-Runde starten</button><button class="btn" data-a="close">Weiterspielen</button>`);
 }
 
@@ -723,7 +729,7 @@ function rQ(){
 function rLvl(){
   const g=S.g,p=g.L===3&&g.plus;
   $("lvl").innerHTML=`<img src="${p?IMG.p:IMG[g.L]}" alt=""><p class="lead">${p?"Spicy, zweiter Teil":`Stufe ${g.L} von ${S.max}`}</p><h1 style="font-size:48px">${p?"Spicy+":LV[g.L]}</h1>
-  <p class="lead">${p?"Für Aufgaben an Brust, Po oder Intimbereich darf die Unterwäsche weg: <b>+1 Punkt für beide</b>. Wer berührt wird, entscheidet.":`${g.L===1?"Fragen und erste Berührungen.":"Ab jetzt nur noch Aufgaben."} Jede Person wird in dieser Stufe einmal ausgezogen: bis auf ${XSHORT[g.L]}.`}</p>
+  <p class="lead">${p?"Für Aufgaben an Brust oder Intimbereich darf die Unterwäsche weg: <b>+1 Punkt für beide</b>. Wer berührt wird, entscheidet.":`${g.L===1?"Fragen und erste Berührungen.":"Ab jetzt nur noch Aufgaben."} Jede Person wird in dieser Stufe einmal ausgezogen: bis auf ${XSHORT[g.L]}.`}</p>
   <button class="btn pri" data-a="play" style="align-self:stretch">Los geht’s</button>`;
 }
 function fill(text,A,B){
@@ -752,7 +758,7 @@ function cardView(lnd){
   let role="";
   if(t&&t.bonus&&t.stufe===3&&L===3){
     const As=Av?[Av]:solo?c.cand:[c.A],Bs=Bv?[Bv]:solo?c.cand.map(oth1):c.cand;
-    role=uwRole(t,gAll(As),gAll(Bs));
+    role=uwRole(t,gAll(As),gAll(Bs),g.plus);
   }
   const lick=!!role&&g.plus&&t.id.endsWith("|lecken");   // Lecken in Spicy+: ohne Unterwäsche, Bonus eingerechnet; beide entscheiden: ja oder passen (Frank 20.12.)
   if(role){const who=role==="A"?(Av?`<b class="nm">${esc(nm(Av))}</b>`:`<b class="nm q">?</b>`):(Bv?`<b class="nm">${esc(nm(Bv))}</b>`:`<b class="nm q">?</b>`);
@@ -762,7 +768,7 @@ function cardView(lnd){
   const pa=c.k==="m"?3:2,pb=c.k==="m"?2:1;
   const pts=c.k==="q"?`${An||"Wer dran ist:"} +2 fürs Antworten`:`${An||"Wer dran ist:"} +${pa+(lick?1:0)}, Partner:in +${pb+(lick?1:0)}`;
   const tl=text.replace(/<[^>]+>/g,"").length,long=tl>78,xl=tl>118,xxl=tl>150;  // xl: lange Szenen-Texte (szenen.md)
-  const card=`<div class="card${c.k==="m"?" m":""}${land}" id="card" data-kind="${c.k}" data-id="${esc(c.id)}" data-stufe="${t?t.stufe:c.k==="x"?L:1}" data-stelle="${t?esc(t.stelle):""}" data-st="${c.st}"><div class="ctype"><span>${type}</span><span>${c.k==="x"?"Passen geht hier nicht":""}</span></div>
+  const card=`<div class="card${c.k==="m"?" m":c.k==="q"?" q":""}${land}" id="card" data-kind="${c.k}" data-id="${esc(c.id)}" data-stufe="${t?t.stufe:c.k==="x"?L:1}" data-stelle="${t?esc(t.stelle):""}" data-st="${c.st}"><div class="ctype"><span>${type}</span><span>${c.k==="x"?"Passen geht hier nicht":""}</span></div>
     <p class="ctext${xxl?" long xl xxl":xl?" long xl":long?" long":""}">${c.k==="q"?`${text}`:text}</p>
     <p class="pts">${pts}</p></div>`;
   const b=[];
