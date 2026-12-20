@@ -59,6 +59,15 @@ h2{font-weight:800;font-size:27px;line-height:1.1;letter-spacing:-.01em}
 .seg button[aria-pressed="true"]{background:var(--ink);color:var(--ye);font-weight:800}
 .chk{display:flex;gap:10px;align-items:center;font-weight:700;min-height:44px}
 .chk input{width:24px;height:24px;accent-color:var(--ink);flex:none}
+.consent{background:var(--pk);border:var(--bd);border-radius:var(--r);padding:2px 14px 10px}
+.consent p{font-size:14px;font-weight:600;color:var(--mut)}
+.consent p b{color:var(--ink)}
+.pick{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pick button{height:48px;border:2.5px dashed var(--ink);border-radius:14px;background:rgba(255,255,255,.55);font-weight:800;font-size:16px}
+.gbadge{width:44px;height:48px;flex:none;border:var(--bd);border-radius:14px;background:var(--ink);color:var(--ye);font-size:20px;font-weight:800}
+.sym{font-size:19px;margin-right:4px}
+.dense .list{gap:8px}.dense .pl input,.dense .pick button,.dense .gbadge{height:44px}
+.seg button.sug{background:var(--ink);color:var(--ye);font-weight:800;outline:2px dashed var(--ye);outline-offset:-5px}
 .lab{font-weight:800;font-size:15px;margin-bottom:6px}
 
 /* Abfrage */
@@ -67,23 +76,49 @@ h2{font-weight:800;font-size:27px;line-height:1.1;letter-spacing:-.01em}
 .chips{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;align-content:start}
 .chips button{min-height:44px;border:var(--bd);border-radius:12px;background:var(--wh);font-weight:700;font-size:14.5px;padding:0 4px}
 .chips button[aria-pressed="true"]{background:var(--ink);color:var(--ye);text-decoration:line-through;text-decoration-thickness:2px}
-.crow b{display:block;font-weight:800;margin-bottom:4px}
+#q .list{gap:6px}
+.crow{display:flex;align-items:center;gap:8px}
+.crow b{width:82px;flex:none;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.crow .seg{flex:1;padding:3px}
+.crow .seg button{min-height:38px}
 .info{background:var(--pk);border:var(--bd);border-radius:14px;padding:8px 12px;font-size:14px;font-weight:600}
 
 /* Spiel */
+.steps{display:flex;align-items:center;gap:4px;flex:1;min-width:0}
+.step{height:42px;min-width:42px;border:var(--bd);border-radius:999px;background:var(--wh);display:flex;align-items:center;justify-content:center;gap:4px;padding:0 4px;opacity:.55;flex:none}
+.step img{width:30px;height:30px}
+.step.done{opacity:.4;background:var(--pk)}
+.step.on{opacity:1;background:var(--ye);box-shadow:var(--sh);padding:0 12px 0 5px;font-weight:800;font-size:17px;white-space:nowrap}
+.ic svg{width:26px;height:26px}
 .bar2{display:flex;justify-content:space-between;align-items:center;min-height:40px;gap:8px}
-.pill{min-height:40px;border:var(--bd);border-radius:999px;background:var(--wh);box-shadow:var(--sh);font-weight:800;font-size:15px;padding:0 14px}
-.turn{font-weight:800;font-size:15px}
-.table{position:relative;flex:1;min-height:140px}
-.table::before{content:"";position:absolute;left:50%;top:50%;height:min(64%,250px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:var(--co2);border:2.5px dashed var(--ink)}
-.bottle{position:absolute;left:50%;top:50%;height:min(70%,260px);aspect-ratio:1;transform:translate(-50%,-50%) rotate(var(--rot,0deg));transition:transform 2.6s cubic-bezier(.12,.7,.18,1);pointer-events:none}
+.pill{min-height:40px;border:var(--bd);border-radius:999px;background:var(--wh);box-shadow:var(--sh);font-weight:800;font-size:15px;padding:0 14px 0 10px;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.pill img{width:26px;height:26px}
+.pill.lbl{box-shadow:none}
+.table{position:relative;flex:1;min-height:150px;container-type:size}
+.ring{position:absolute;left:50%;top:50%;width:min(68cqw,78cqh,250px);aspect-ratio:1;transform:translate(-50%,-50%)}
+.ring>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.bottle{position:absolute;left:50%;top:50%;width:94%;aspect-ratio:1;transform:translate(-50%,-50%) rotate(var(--rot,0deg));transition:transform 5s cubic-bezier(.1,.62,.16,1);pointer-events:none}
 .bottle.now{transition:none}
-.seat{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:1px;z-index:1}
-.seat b{display:block;max-width:96px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:5px 12px;border-radius:999px;background:var(--wh);border:var(--bd);box-shadow:var(--sh);font-weight:700;font-size:15px}
-.seat small{font-size:12.5px;font-weight:700;color:var(--mut)}
-.seat.a b{box-shadow:var(--sh),0 0 0 4px var(--ye)}
+.seat{position:absolute;transform:translate(-50%,-50%);z-index:2}
+.seat b{display:flex;align-items:stretch;overflow:hidden;border-radius:999px;background:var(--wh);border:var(--bd);box-shadow:var(--sh);font-weight:700;font-size:15px;white-space:nowrap}
+.seat b span{padding:5px 11px;max-width:92px;overflow:hidden;text-overflow:ellipsis}
+.seat b em{font-style:normal;padding:0 8px;background:var(--ink);color:var(--ye);font-size:13.5px;font-weight:800;display:grid;place-items:center}
+.seat.dim{opacity:.7}
+.seat.a b{background:var(--ye)}
 .seat.b b{background:var(--ink);color:var(--ye)}
+.seat.a b em,.seat.b b em{background:var(--wh);color:var(--ink);border-left:2px solid var(--ink)}
+.seat.a{animation:pa 1.8s ease-in-out infinite}
+.seat.b{animation:pb 1s ease-in-out infinite}
+@keyframes pa{50%{transform:translate(-50%,-50%) scale(1.06)}}
+@keyframes pb{50%{transform:translate(-50%,-50%) scale(1.16)}}
 .card{background:var(--ye);border:var(--bd);border-radius:22px;box-shadow:5px 5px 0 var(--ink);padding:13px 16px 14px;transform:rotate(-1deg)}
+.card.land{animation:pc 1.1s ease-in-out 2}
+.card.land .nm{animation:pn .5s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes pc{0%,100%{transform:rotate(-1deg) scale(1)}25%{transform:rotate(-1deg) scale(1.05)}50%{transform:rotate(-1deg) scale(.99)}70%{transform:rotate(-1deg) scale(1.03)}}
+@keyframes pn{from{transform:scale(0)}to{transform:scale(1)}}
+.stat{display:flex;gap:8px}
+.stat div{flex:1;background:var(--wh);border:2px solid var(--ink);border-radius:12px;padding:6px 10px;font-weight:700;font-size:13.5px;color:var(--mut)}
+.stat div b{display:block;font-size:22px;color:var(--ink)}
 .card.m{background:var(--ink);color:var(--wh)}
 .card.m .ctype,.card.m .pts{color:var(--pk)}
 .ctype{display:flex;justify-content:space-between;gap:8px;font-size:13.5px;font-weight:800;color:var(--mut)}
@@ -112,9 +147,10 @@ h2{font-weight:800;font-size:27px;line-height:1.1;letter-spacing:-.01em}
 .mbox{width:100%;max-width:420px;max-height:calc(100dvh - 32px);overflow:auto;background:var(--pk);border:var(--bd);border-radius:22px;box-shadow:5px 5px 0 var(--ink);padding:18px;display:flex;flex-direction:column;gap:12px}
 .mbox h2{font-size:24px}
 .mbox ul{padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:15px}
-#toast{position:fixed;left:50%;top:calc(max(14px,env(safe-area-inset-top)) + 58px);pointer-events:none;transform:translateX(-50%);background:var(--ink);color:var(--ye);font-weight:800;padding:10px 16px;border-radius:14px;z-index:20;max-width:calc(100% - 32px);text-align:center}
+#toast{position:fixed;left:50%;top:40%;pointer-events:none;transform:translate(-50%,-50%);box-shadow:var(--sh);border:2.5px solid var(--ye);background:var(--ink);color:var(--ye);font-weight:800;padding:10px 16px;border-radius:14px;z-index:20;max-width:calc(100% - 32px);text-align:center}
 #toast[hidden]{display:none}
-@media (prefers-reduced-motion:reduce){.bottle{transition-duration:.15s}.btn:active:not(:disabled){transform:none}}
+@media (prefers-reduced-motion:reduce){.bottle{transition-duration:.15s!important}.btn:active:not(:disabled){transform:none}.seat.a,.seat.b,.card.land,.card.land .nm{animation:none}}
+@media (max-width:359px){.step{min-width:36px;height:38px}.step img{width:24px;height:24px}.step.on{font-size:15px;padding:0 9px 0 4px}}
 @media (max-height:680px){h1{font-size:44px}.logo img{width:80px;height:80px}.ctext{font-size:22px}.ctext.long{font-size:19px}.lvlscr img{width:120px;height:120px}.cover img{width:96px;height:96px}}
 </style>
 </head>
@@ -142,7 +178,8 @@ const LV=["","Flirty","Prickelnd","Spicy"];
 const IMG={1:"assets/app/kirschen.webp",2:"assets/app/lippen.webp",3:"assets/app/chili.webp",p:"assets/app/flamme.webp",m:"assets/app/augenbinde.webp",b:"assets/app/flasche.webp"};
 const KEY="spiceitup.v4";
 const XSHORT={1:"die Unterwäsche und zwei weitere Teile",2:"die Unterwäsche und ein Teil untenrum",3:"die Unterwäsche"};
-const RM=matchMedia("(prefers-reduced-motion: reduce)").matches,SPIN_MS=RM?200:2700;
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const GEAR=`<svg viewBox="0 0 24 24" fill="none" stroke="#2b0f1a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>`;
 
 /* ---------- Helfer ---------- */
 const $=id=>document.getElementById(id);
@@ -150,7 +187,8 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
 let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!S||S.v!==4)S=fresh();
-function fresh(){return{v:4,screen:"start",ed:"x",draft:["","",""],max:3,adult:false,players:[],want:{},tabMe:{},tabOt:{},q:null,g:null}}
+if(!Array.isArray(S.dg))S.dg=S.draft.map(()=>null);
+function fresh(){return{v:4,screen:"start",ed:"x",draft:["","",""],dg:[null,null,null],max:3,adult:false,players:[],want:{},tabMe:{},tabOt:{},q:null,g:null}}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const P=()=>S.players,ids=()=>S.players.map(p=>p.id);
 const nm=id=>(S.players.find(p=>p.id===id)||{}).name||"?";
@@ -161,7 +199,10 @@ const couple=()=>S.ed==="c";
 let tT;function toast(t){const e=$("toast");e.textContent=t;e.hidden=false;clearTimeout(tT);tT=setTimeout(()=>e.hidden=true,2600)}
 
 /* ---------- Regeln: Zustimmung, Tabus, Kartenwahl ---------- */
-// Vereinbarung zwischen a und b: 0 Nein, 1 Abgeschwächt, 2 Voll. Es gilt der kleinere Wert (Couple: immer Voll).
+// Vereinbarung zwischen a und b: 0 gar nicht, 1 Soft, 2 Voll. Es gilt der kleinere Wert (Couple: immer Voll).
+// Vorauswahl in der Abfrage (Frank 20.12.): Frau–Frau Voll, Frau–Mann Voll, Mann–Mann gar nicht
+const gOf=id=>(S.players.find(p=>p.id===id)||{}).g;
+const preset=(a,b)=>gOf(a)==="m"&&gOf(b)==="m"?0:gOf(a)&&gOf(b)?2:0;
 function lp(a,b){return couple()?2:Math.min(S.want[a+">"+b]??0,S.want[b+">"+a]??0)}
 // Darf a die Aufgabe t mit b in Stufe L machen? Stufe passend zur Vereinbarung und Tabus (F4/F5).
 function okT(t,a,b,L){
@@ -234,14 +275,18 @@ function mk(c){return couple()?Object.assign(c,{B:c.cand[0],st:"ready"}):Object.
 function spin(){
   const g=S.g,c=g.card;if(!c||c.st!=="shown")return;
   const B=pickB(c.cand);c.B=B;c.st="spin";
-  const n=P().length,th=idx(B)*360/n,cur=g.rot,norm=((cur%360)+360)%360;
-  g.rot=cur-norm+360*(RM?1:4)+th+(Math.random()*16-8);
+  // Landet irgendwo im Feld von B (Feldbreite 360/n), mit 1/8 Feldbreite Abstand zu den Linien.
+  // Dauer 4,5–5,5 s und 4–7 Umdrehungen: jedes Mal anders schnell.
+  const n=P().length,th=idx(B)*360/n,off=(Math.random()*2-1)*135/n,cur=g.rot,norm=((cur%360)+360)%360;
+  c.ms=RM?200:Math.round(4500+Math.random()*1000);
+  g.rot=cur-norm+360*(RM?1:4+Math.floor(Math.random()*4))+th+off;
   save();render();
-  setTimeout(()=>{if(S.g!==g||g.card!==c)return;c.st=g.phase==="mys"?"eyes":"ready";g.last[B]=g.ctr;save();render()},SPIN_MS);
+  setTimeout(()=>{if(S.g!==g||g.card!==c)return;c.st=g.phase==="mys"?"eyes":"ready";g.last[B]=g.ctr;landed=true;save();render()},c.ms);
 }
+let landed=false;
 function done(bonus){
   const g=S.g,c=g.card;if(!c||c.st!=="ready")return;
-  let a=2,b=1;if(c.k==="q"){a=1;b=0}if(c.k==="m"){a=3;b=2}if(bonus){a++;b++}
+  let a=2,b=1;if(c.k==="q"){a=2;b=0}if(c.k==="m"){a=3;b=2}if(bonus){a++;b++}
   g.pts[c.A]+=a;if(c.B)g.pts[c.B]+=b;
   if(c.k==="x")g.undress[c.A]=-1;
   endTurn(`${nm(c.A)} +${a}`+(c.B&&b?`, ${nm(c.B)} +${b}`:""));
@@ -324,7 +369,7 @@ function qStep(){
   if(q.step==="cover")q.step=(q.kind==="first"||couple())?"tme":"cons";
   else if(q.step==="tme")q.step="tot";
   else if(q.step==="tot"){if(q.back){q.step=q.back;q.back=null}else if(couple())return qNext();else q.step="cons"}
-  else if(q.step==="cons")return qNext();
+  else if(q.step==="cons"){const me=q.order[q.i];others(me).forEach(b=>{const k=me+">"+b;if(!(k in S.want))S.want[k]=preset(me,b)});return qNext()}
   save();render();
 }
 
@@ -341,16 +386,19 @@ function rStart(){
   <button class="btn ed pri" data-a="ed:c">Couple Edition<small>Zu zweit, ohne Flasche</small></button>
   <button class="btn ed" data-a="ed:x">Couple + X<small>Ab drei Personen, die Flasche entscheidet</small></button>`;
 }
-function setupOk(){const n=S.draft.map(x=>x.trim());return{dup:n.some((x,i)=>x&&n.indexOf(x)!==i),ok:n.every(x=>x)&&!n.some((x,i)=>n.indexOf(x)!==i)&&S.adult}}
+function setupOk(){const n=S.draft.map(x=>x.trim()),gok=couple()||S.draft.every((_,i)=>S.dg[i]);return{dup:n.some((x,i)=>x&&n.indexOf(x)!==i),ok:gok&&n.every(x=>x)&&!n.some((x,i)=>n.indexOf(x)!==i)&&S.adult}}
 function rSetup(){
-  const c=couple(),d=S.draft,{dup,ok}=setupOk();
+  const c=couple(),d=S.draft,{dup,ok}=setupOk();$("setup").classList.toggle("dense",d.length>4);
   $("setup").innerHTML=`<div class="top"><button class="ic" data-a="home" aria-label="Zurück">←</button><h2>Wer spielt mit?</h2></div>
-  <p class="small">${c?"Couple Edition: ihr zwei.":"Couple + X: Namen in Sitzordnung, im Uhrzeigersinn."}</p>
-  <div class="list">${d.map((v,i)=>`<div class="pl"><span aria-hidden="true">${i+1}</span><input data-i="${i}" value="${esc(v)}" maxlength="14" autocomplete="off" aria-label="Name ${i+1}" placeholder="Name">${!c&&d.length>3?`<button class="x" data-a="rm:${i}" aria-label="Person ${i+1} entfernen">×</button>`:""}</div>`).join("")}
-  ${!c&&d.length<8?`<button class="btn sm" data-a="add">+ Person</button>`:""}</div>
+  <p class="small">${c?"Couple Edition: ihr zwei.":"In Sitzordnung, im Uhrzeigersinn."}</p>
+  <div class="list">${d.map((v,i)=>{const g=S.dg[i],x=!c&&d.length>3?`<button class="x" data-a="rm:${i}" aria-label="Person ${i+1} entfernen">×</button>`:"";
+    // Couple + X: neue Person zuerst Frau oder Mann, dann der Name (Variante N2)
+    if(!c&&!g)return`<div class="pl"><span aria-hidden="true">${i+1}</span><div class="pick" role="group" aria-label="Person ${i+1}"><button data-a="sex:${i}:f"><b class="sym">♀</b>Frau</button><button data-a="sex:${i}:m"><b class="sym">♂</b>Mann</button></div>${x}</div>`;
+    return`<div class="pl"><span aria-hidden="true">${i+1}</span>${c?"":`<button class="gbadge" data-a="sex:${i}:${g==="f"?"m":"f"}" aria-label="${g==="f"?"Frau":"Mann"}, antippen zum Wechseln">${g==="f"?"♀":"♂"}</button>`}<input data-i="${i}" value="${esc(v)}" maxlength="14" autocomplete="off" aria-label="Name ${i+1}" placeholder="Name">${x}</div>`}).join("")}
+  ${!c&&d.length<6?`<button class="btn sm" data-a="add">+ Person</button>`:""}</div>
   <p class="small" id="dup" ${dup?"":"hidden"}><b>Jeder Name nur einmal.</b></p>
-  <div><p class="lab">Wie weit soll es gehen?</p><div class="seg" role="group" aria-label="Höchste Stufe">${[1,2,3].map(l=>`<button data-a="max:${l}" aria-pressed="${S.max===l}">bis ${LV[l]}</button>`).join("")}</div></div>
-  <label class="chk"><input type="checkbox" id="adult" ${S.adult?"checked":""}>Alle sind 18+ und spielen freiwillig.</label>
+  <div class="consent"><label class="chk"><input type="checkbox" id="adult" ${S.adult?"checked":""}>Alle sind 18+ und spielen freiwillig.</label>
+  <p><b>Consent is key:</b> Sprecht vorher miteinander, wie weit ihr gehen möchtet. Ein Nein ist ein Nein.</p></div>
   <button class="btn pri" data-a="go" ${ok?"":"disabled"}>Los geht’s</button>`;
 }
 function rQ(){
@@ -370,9 +418,9 @@ function rQ(){
     return;
   }
   const o=others(me);
-  el.innerHTML=head+`<h2>${name}: wie weit mit wem?</h2>
-  <p class="small">Abgeschwächt = Aufgaben aus der Stufe darunter${L===1?" (in Flirty nur Hand, Arm, Wange)":""}. Es gilt der kleinere Wert von euch beiden. Niemand sieht deine Wahl.</p>
-  <div class="list">${o.map(b=>{const v=S.want[me+">"+b]??0;return`<div class="crow"><b>${esc(nm(b))}</b><div class="seg" role="group" aria-label="${esc(nm(b))}">${["Nein","Abgeschwächt","Voll"].map((t,j)=>`<button data-a="want:${b}:${j}" aria-pressed="${v===j}">${t}</button>`).join("")}</div></div>`}).join("")}</div>
+  el.innerHTML=head+`<h2>${name}, wie möchtest du interagieren mit …</h2>
+  <p class="small">Soft = Aufgaben der Stufe darunter${L===1?" (in Flirty nur Hand, Arm, Wange)":""}. Es gilt der kleinere Wert von euch beiden. Niemand sieht deine Wahl.</p>
+  <div class="list">${o.map(b=>{const k=me+">"+b,set=k in S.want,v=set?S.want[k]:preset(me,b);return`<div class="crow"><b>${esc(nm(b))}</b><div class="seg" role="group" aria-label="${esc(nm(b))}">${["Gar nicht","Soft","Voll"].map((t,j)=>`<button data-a="want:${b}:${j}" aria-pressed="${v===j}"${!set&&v===j?' class="sug" title="Vorauswahl"':""}>${t}</button>`).join("")}</div></div>`}).join("")}</div>
   <p class="info">Ausziehen in ${LV[L]}: einmal, bis auf ${XSHORT[L]}.</p>
   <div class="row"><button class="link" data-a="tabedit">Tabus ändern</button><button class="btn pri grow" data-a="qstep">${q.i+1<q.order.length?"Fertig, weitergeben":"Fertig"}</button></div>`;
 }
@@ -386,7 +434,7 @@ function fill(text,A,B){
   const tag=v=>B?`<b class="nm">${esc(v)}</b>`:`<b class="nm q">?</b>`;
   return esc(text).replaceAll("{A}",esc(nm(A))).replaceAll("{B_gen}",tag(gen(nm(B)))).replaceAll("{B}",tag(nm(B)));
 }
-function cardView(){
+function cardView(lnd){
   const g=S.g,c=g.card,L=g.L,An=c&&c.A?esc(nm(c.A)):"";
   if(g.phase==="mys"&&(!c||c.st==="shown"||c.st==="spin")){
     const A=esc(nm(g.mys[0]));
@@ -395,17 +443,20 @@ function cardView(){
   }
   if(!c){const A=esc(nm(ids()[g.act]));return[`<div class="card" id="card" data-kind="idle"><div class="ctype"><span>${A} ist dran</span></div><p class="ctext">${A}, zieh deine Aufgabe.</p></div>`,[`<button class="btn pri" data-a="draw">Aufgabe ziehen</button>`]]}
   if(c.k==="none")return[`<div class="card" id="card" data-kind="none"><p class="ctext long">Für niemanden passt gerade eine Aufgabe.</p><p class="pts">Ändert eure Angaben im Menü oder geht zur Mystery-Runde.</p></div>`,[`<button class="btn" data-a="menu">Menü</button>`]];
-  if(c.st==="eyes")return[`<div class="card m" id="card" data-kind="eyes"><div class="ctype"><span>Mystery-Runde</span><span>${An} ist dran</span></div><p class="ctext"><b class="nm">${esc(nm(c.B))}</b>, schließ die Augen.</p><p class="pts">Erst wenn die Augen zu sind: ${An} tippt auf „Aufgabe zeigen“ und liest leise.</p></div>`,[`<button class="btn pri" data-a="reveal">Aufgabe zeigen</button>`]];
+  const land=lnd?" land":"";
+  if(c.st==="eyes")return[`<div class="card m${land}" id="card" data-kind="eyes"><div class="ctype"><span>Mystery-Runde</span><span>${An} ist dran</span></div><p class="ctext"><b class="nm">${esc(nm(c.B))}</b>, schließ die Augen.</p><p class="pts">Erst wenn die Augen zu sind: ${An} tippt auf „Aufgabe zeigen“ und liest leise.</p></div>`,[`<button class="btn pri" data-a="reveal">Aufgabe zeigen</button>`]];
   const t=(c.k==="t"||c.k==="m")?taskOf(c.id):null;
-  let text=c.k==="q"?esc(Q[+c.id.slice(1)]):c.k==="x"?fill(X[L],c.A,c.B):fill(t.text,c.A,c.B);
+  // Name der Partner:in erst nach der Landung zeigen
+  const Bv=c.st==="spin"||c.st==="shown"?null:c.B;
+  let text=c.k==="q"?esc(Q[+c.id.slice(1)]):c.k==="x"?fill(X[L],c.A,Bv):fill(t.text,c.A,Bv);
   const bonus=!!(t&&t.bonus&&t.stufe===3&&L===3);
   if(bonus&&!g.plus)text=text.replace(/\.$/," – über der Unterwäsche.");
   const plusB=bonus&&g.plus;
   const type=c.k==="q"?`Frage an ${An}`:c.k==="x"?"Ausziehen":c.k==="m"?"Mystery-Aufgabe":"Aufgabe";
-  const pa=c.k==="m"?3:c.k==="q"?1:2,pb=c.k==="m"?2:1;
-  const pts=c.k==="q"?`${An} +1 fürs Antworten`:`${An} +${pa}, Partner:in +${pb}${plusB?" · ohne Kleidung je +1":""}`;
+  const pa=c.k==="m"?3:2,pb=c.k==="m"?2:1;
+  const pts=c.k==="q"?`${An} +2 fürs Antworten`:`${An} +${pa}, Partner:in +${pb}${plusB?" · ohne Kleidung je +1":""}`;
   const long=text.replace(/<[^>]+>/g,"").length>78;
-  const card=`<div class="card${c.k==="m"?" m":""}" id="card" data-kind="${c.k}" data-id="${esc(c.id)}" data-stufe="${t?t.stufe:c.k==="x"?L:1}" data-stelle="${t?esc(t.stelle):""}" data-st="${c.st}"><div class="ctype"><span>${type}</span><span>${c.k==="x"?"Passen geht hier nicht":""}</span></div>
+  const card=`<div class="card${c.k==="m"?" m":""}${land}" id="card" data-kind="${c.k}" data-id="${esc(c.id)}" data-stufe="${t?t.stufe:c.k==="x"?L:1}" data-stelle="${t?esc(t.stelle):""}" data-st="${c.st}"><div class="ctype"><span>${type}</span><span>${c.k==="x"?"Passen geht hier nicht":""}</span></div>
     <p class="ctext${long?" long":""}">${c.k==="q"?`${text}`:text}</p>
     <p class="pts">${pts}</p></div>`;
   const b=[];
@@ -426,23 +477,39 @@ let prevRot=0;
 function rGame(){
   const g=S.g,n=P().length,c=g.card,p=g.L===3&&g.plus,mys=g.phase==="mys";
   const A=c&&c.A?c.A:(mys?g.mys[0]:ids()[g.act]),B=c&&c.B&&c.st!=="spin"&&c.st!=="shown"?c.B:null;
-  const seats=P().map((pl,i)=>{const th=i*2*Math.PI/n,x=50+40*Math.sin(th),y=50-42*Math.cos(th);
-    return`<div class="seat${pl.id===A?" a":""}${pl.id===B?" b":""}" data-id="${pl.id}" style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%"><b>${esc(pl.name)}</b><small>${g.pts[pl.id]} P</small></div>`}).join("");
-  const [card,btns]=cardView();
-  const pill=mys?`<span class="turn">Mystery-Runde</span>`:`<button class="pill" data-a="ask">${g.L===3&&!g.plus?"Weiter zu Spicy+":"Zur Mystery-Runde"}</button>`;
-  $("game").innerHTML=`<div class="top"><span class="lvl"><img class="stk" src="${p?IMG.p:IMG[g.L]}" alt="">${p?"Spicy+":LV[g.L]}</span><span class="meta" id="meta">${metaTxt()}</span><button class="ic" data-a="menu" aria-label="Menü">☰</button></div>
-  <div class="bar2"><span class="turn">${esc(nm(A))} ist dran</span>${pill}</div>
-  <div class="table">${seats}<img class="bottle now" id="bottle" src="${IMG.b}" alt="" style="--rot:${prevRot}deg"></div>
+  // Sitze in der Mitte ihres Feldes am Rand des Tisches; Punkte direkt am Namen
+  const seats=P().map((pl,i)=>{const th=i*2*Math.PI/n,x=50+50*Math.sin(th),y=50-50*Math.cos(th);
+    const cl=pl.id===A?" a":pl.id===B?" b":" dim";
+    return`<div class="seat${cl}" data-id="${pl.id}" style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%"><b><span>${esc(pl.name)}</span><em>${g.pts[pl.id]}</em></b></div>`}).join("");
+  const lnd=landed;landed=false;
+  const [card,btns]=cardView(lnd);
+  const pill=mys?`<span class="pill lbl"><img src="${IMG.m}" alt="">Mystery-Runde · noch ${g.mys.length}</span>`
+    :`<button class="pill" data-a="ask" ${c&&c.st==="spin"?"disabled":""}><img src="${g.L===3&&!g.plus?IMG.p:IMG.m}" alt="">${g.L===3&&!g.plus?"Weiter zu Spicy+":"Zur Mystery-Runde"}</button>`;
+  $("game").innerHTML=`<div class="top">${stepper()}<button class="ic" data-a="menu" aria-label="Einstellungen und Menü">${GEAR}</button></div>
+  <div class="bar2">${pill}</div>
+  <div class="table"><div class="ring">${pie(n,idx(A))}<img class="bottle now" id="bottle" src="${IMG.b}" alt="" style="--rot:${prevRot}deg">${seats}</div></div>
   ${card}
   <div class="acts" style="--n:${Math.min(2,btns.length)}">${btns.join("")}</div>`;
-  // Flasche: beim Drehen animiert, sonst ohne Animation an ihrem Platz
+  // Flasche: beim Drehen animiert (Dauer je Drehung), sonst ohne Animation an ihrem Platz
   const bt=$("bottle");
   if(couple()&&c&&c.B)g.rot=idx(c.B)*360/n;
-  if(c&&c.st==="spin")requestAnimationFrame(()=>requestAnimationFrame(()=>{bt.classList.remove("now");bt.style.setProperty("--rot",`${g.rot}deg`)}));
+  if(c&&c.st==="spin")requestAnimationFrame(()=>requestAnimationFrame(()=>{bt.style.transitionDuration=`${c.ms||5000}ms`;bt.classList.remove("now");bt.style.setProperty("--rot",`${g.rot}deg`)}));
   else bt.style.setProperty("--rot",`${g.rot}deg`);
   prevRot=g.rot;
 }
-function metaTxt(){const g=S.g;return g.phase==="mys"?"Mystery":`${Math.floor(g.tms/60000)} Min<br>${g.spins} Drehungen`}
+// Tisch in Felder geteilt: Feld der Person, die dran ist, gelb, die anderen in Rosatönen, gestrichelte Linien
+function pie(n,act){
+  const R=100,p=a=>[(100+R*Math.sin(a)).toFixed(2),(100-R*Math.cos(a)).toFixed(2)],sh=["#ffc2d1","#ff8fa3","#ffa9bb"];let s="";
+  for(let i=0;i<n;i++){const[x0,y0]=p((i-.5)*2*Math.PI/n),[x1,y1]=p((i+.5)*2*Math.PI/n);
+    const f=i===act?"#ffe66d":(n%2&&i===n-1?sh[2]:sh[i%2]);
+    s+=`<path d="M100,100 L${x0},${y0} A${R},${R} 0 0 1 ${x1},${y1}Z" fill="${f}" stroke="#2b0f1a" stroke-width="2.5" stroke-dasharray="7 5"/>`}
+  return`<svg viewBox="-2 -2 204 204" aria-hidden="true">${s}</svg>`;
+}
+// Stufen-Anzeige: aktuelle Stufe gelb mit Namen, die anderen nur als Sticker, erledigte blasser
+function stepper(){
+  const g=S.g,list=[1,2,3].filter(l=>l<=S.max).concat(S.max===3?["p"]:[]),cur=g.plus?"p":g.L,ci=list.indexOf(cur);
+  return`<div class="steps" aria-label="Stufe ${g.plus?"Spicy+":LV[g.L]}">${list.map((l,i)=>`<span class="step${i<ci?" done":""}${l===cur?" on":""}"><img src="${IMG[l]}" alt="">${l===cur?(l==="p"?"Spicy+":LV[l]):""}</span>`).join("")}</div>`;
+}
 function rEnd(){
   const g=S.g,list=P().map(p=>({n:p.name,v:g.pts[p.id]})).sort((a,b)=>b.v-a.v);
   let place=0;list.forEach((x,i)=>{if(i===0||x.v!==list[i-1].v)place=i+1;x.r=place});
@@ -464,11 +531,12 @@ const RULES=`<h2>So geht’s</h2><ul>
 <li><b>Mystery-Runde:</b> Erst dreht die Flasche, die getroffene Person schließt die Augen, dann kommt die Aufgabe.</li>
 <li><b>Ausziehen:</b> Einmal pro Stufe wird jede Person von jemand anderem ausgezogen. Hier gibt es kein Passen.</li>
 <li><b>Kleidung:</b> Aufgaben gelten über der Kleidung. Was schon aus ist, geht auf die Haut.</li>
-<li><b>Punkte:</b> Aufgabe 2 für dich, 1 für die Partner:in. Frage 1. Mystery 3 und 2. In Spicy+ ohne Kleidung je +1. Passen 0.</li>
+<li><b>Punkte:</b> Aufgabe 2 für dich, 1 für die Partner:in. Frage 2. Mystery 3 und 2. In Spicy+ ohne Kleidung je +1. Passen 0.</li>
 <li><b>Ein Nein ist ein Nein.</b> Passen geht immer, außer beim Ausziehen.</li></ul>
 <button class="btn pri" data-a="close">Verstanden</button>`;
 function menu(){
-  modal(`<h2>Menü</h2>
+  const g=S.g,st=g?(g.phase==="mys"?`<div><b>${g.mys.length}</b>noch in der Mystery-Runde</div>`:`<div><b>${Math.floor(g.tms/60000)} Min</b>in ${g.plus?"Spicy+":LV[g.L]}</div><div><b>${g.spins}</b>Drehungen</div>`):"";
+  modal(`<h2>Menü</h2>${st?`<div class="stat">${st}</div>`:""}
   <button class="btn" data-a="rules">Regeln</button>
   <button class="btn" data-a="requery">${couple()?"Tabus ändern":"Angaben ändern (verdeckt)"}</button>
   <button class="btn" data-a="finish">Spiel beenden, Siegerehrung</button>
@@ -478,15 +546,15 @@ function menu(){
 
 /* ---------- Eingaben ---------- */
 const ACT={
-  ed:v=>{S.ed=v;S.draft=v==="c"?S.draft.slice(0,2).concat(["",""]).slice(0,2):(S.draft.length>=3?S.draft:S.draft.concat(["","",""]).slice(0,3));S.screen="setup";save();render()},
+  ed:v=>{S.ed=v;S.draft=v==="c"?S.draft.slice(0,2).concat(["",""]).slice(0,2):(S.draft.length>=3?S.draft.slice(0,6):S.draft.concat(["","",""]).slice(0,3));S.dg=S.draft.map((_,i)=>(S.dg||[])[i]||null);S.screen="setup";save();render()},
   home:()=>{S.screen="start";save();render()},
-  add:()=>{S.draft.push("");save();render();const ins=$("setup").querySelectorAll("input[data-i]");ins[ins.length-1].focus()},
-  rm:i=>{S.draft.splice(+i,1);save();render()},
-  max:l=>{S.max=+l;save();render()},
+  add:()=>{S.draft.push("");S.dg.push(null);save();render();const ins=$("setup").querySelectorAll("input[data-i]");if(couple()&&ins.length)ins[ins.length-1].focus()},
+  rm:i=>{S.draft.splice(+i,1);S.dg.splice(+i,1);save();render()},
+  sex:(i,g)=>{S.dg[+i]=g;save();render();const el=$("setup").querySelector(`input[data-i="${i}"]`);if(el&&!el.value)el.focus()},
   go:()=>{
     if(!setupOk().ok)return;
     const keep={};S.players.forEach(p=>keep[p.name]=p.id);
-    S.players=S.draft.map((n,i)=>({id:keep[n.trim()]||"p"+Date.now().toString(36)+i,name:n.trim()}));
+    S.max=3;S.players=S.draft.map((n,i)=>({id:keep[n.trim()]||"p"+Date.now().toString(36)+i,name:n.trim(),g:couple()?null:S.dg[i]}));
     const live=new Set(ids());
     for(const k of Object.keys(S.want)){const[a,b]=k.split(">");if(!live.has(a)||!live.has(b))delete S.want[k]}
     newGame();startQuery("first");
@@ -507,8 +575,8 @@ const ACT={
   requery:()=>{closeModal();const g=S.g;if(g.card&&g.card.st==="spin")return;if(g.card&&g.card.k==="none")g.card=null;startQuery("menu")},
   finish:()=>{closeModal();sync();S.screen="end";save();render()},
   new:()=>{if(!confirm("Neues Spiel starten? Der aktuelle Spielstand geht verloren."))return;closeModal();
-    const keep={draft:P().length?P().map(p=>p.name):S.draft,max:S.max,ed:S.ed};S=fresh();Object.assign(S,keep);save();render()},
-  again:()=>{S.adult=false;S.draft=P().map(p=>p.name);S.screen="setup";save();render()},
+    const keep={draft:P().length?P().map(p=>p.name):S.draft,dg:P().length?P().map(p=>p.g||null):S.dg,ed:S.ed};S=fresh();Object.assign(S,keep);save();render()},
+  again:()=>{S.adult=false;S.draft=P().map(p=>p.name);S.dg=P().map(p=>p.g||null);S.screen="setup";save();render()},
 };
 document.addEventListener("click",e=>{
   const el=e.target.closest("[data-a]");if(!el||el.disabled)return;
@@ -523,7 +591,7 @@ document.addEventListener("change",e=>{if(e.target.id==="adult"){S.adult=e.targe
 $("modal").addEventListener("click",e=>{if(e.target.id==="modal")closeModal()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("modal").hidden)closeModal()});
 document.addEventListener("visibilitychange",()=>{sync();save()});
-setInterval(()=>{if(S.screen!=="game"||!S.g)return;sync();save();checkPrompt();const m=$("meta");if(m)m.innerHTML=metaTxt()},15000);
+setInterval(()=>{if(S.screen!=="game"||!S.g)return;sync();save();checkPrompt()},15000);
 
 // Nach Neuladen mitten im Drehen: Ergebnis direkt zeigen
 if(S.g&&S.g.card&&S.g.card.st==="spin"){const c=S.g.card;c.st=S.g.phase==="mys"?"eyes":"ready";S.g.last[c.B]=S.g.ctr}
