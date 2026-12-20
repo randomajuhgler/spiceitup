@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ff5c7a">
+<meta name="robots" content="noindex, nofollow">
+<title>Spice it up</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{--co:#ff5c7a;--co2:#ff8fa3;--pk:#ffc2d1;--ye:#ffe66d;--ink:#2b0f1a;--mut:#5a1a2e;--wh:#fff;--bd:2.5px solid var(--ink);--sh:3px 3px 0 var(--ink);--r:16px}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:var(--co);color:var(--ink);font:500 16px/1.35 "Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+input{-webkit-user-select:text;user-select:text}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-appearance:none;appearance:none}
+:focus-visible{outline:3px solid var(--wh);outline-offset:2px}
+.scr{position:fixed;inset:0;margin:0 auto;max-width:480px;display:flex;flex-direction:column;gap:12px;padding:max(14px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom))}
+.scr[hidden]{display:none}
+h1{font-weight:800;font-size:52px;line-height:.95;letter-spacing:-.03em}
+h2{font-weight:800;font-size:27px;line-height:1.1;letter-spacing:-.01em}
+.lead{color:var(--mut);font-size:16px}
+.small{font-size:13.5px;color:var(--mut)}
+.grow{flex:1;min-height:0}
+.list{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:2px 4px 6px 2px}
+.btn{min-height:52px;border:var(--bd);border-radius:var(--r);box-shadow:var(--sh);font-weight:800;font-size:18px;padding:0 14px;background:var(--wh);display:flex;align-items:center;justify-content:center;gap:8px;text-align:center;line-height:1.1}
+.btn.pri{background:var(--ink);color:var(--wh)}
+.btn.ye{background:var(--ye)}
+.btn.sm{min-height:44px;font-size:16px}
+.btn:active:not(:disabled){transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn:disabled{opacity:.4;box-shadow:none;cursor:default}
+.link{background:none;border:0;font-weight:700;text-decoration:underline;text-underline-offset:3px;min-height:44px;padding:0 6px}
+.row{display:flex;gap:10px;align-items:center}
+.top{display:flex;align-items:center;gap:10px;min-height:46px}
+.ic{width:46px;height:46px;flex:none;border:var(--bd);border-radius:14px;background:var(--wh);box-shadow:var(--sh);font-size:20px;font-weight:800;display:grid;place-items:center}
+.stk{width:40px;height:40px;object-fit:contain;flex:none}
+.lvl{display:flex;align-items:center;gap:6px;font-weight:800;font-size:25px;letter-spacing:-.01em}
+.meta{margin-left:auto;text-align:right;font-size:13px;line-height:1.25;color:var(--mut);font-weight:700}
+
+/* Start */
+#start{justify-content:center;gap:18px}
+.logo{display:flex;align-items:flex-end;gap:4px}
+.logo img{width:96px;height:96px;margin:0 0 -6px -10px;transform:rotate(10deg)}
+.tag{font-size:18px;color:var(--mut);max-width:28ch}
+.ed{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:12px 16px;text-align:left;min-height:72px}
+.ed small{font-weight:500;font-size:14px;color:var(--mut)}
+.ed.pri small{color:var(--pk)}
+
+/* Setup */
+.pl{display:flex;gap:8px;align-items:center}
+.pl span{width:22px;font-weight:800;text-align:right;flex:none}
+.pl input{flex:1;min-width:0;height:48px;border:var(--bd);border-radius:14px;background:var(--wh);font:inherit;font-size:17px;font-weight:600;padding:0 12px;color:var(--ink)}
+.pl input:focus{outline:3px solid var(--wh);outline-offset:1px}
+.pl .x{width:44px;height:44px;flex:none;border:0;background:none;font-size:22px;font-weight:800}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;padding:4px;border:var(--bd);border-radius:var(--r);background:var(--pk)}
+.seg button{border:0;background:none;border-radius:11px;min-height:40px;font-weight:600;font-size:14.5px;padding:0 2px;color:var(--mut)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--ye);font-weight:800}
+.chk{display:flex;gap:10px;align-items:center;font-weight:700;min-height:44px}
+.chk input{width:24px;height:24px;accent-color:var(--ink);flex:none}
+.lab{font-weight:800;font-size:15px;margin-bottom:6px}
+
+/* Abfrage */
+.cover{justify-content:center;text-align:center;align-items:center;gap:18px}
+.cover img{width:120px;height:120px}
+.chips{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;align-content:start}
+.chips button{min-height:44px;border:var(--bd);border-radius:12px;background:var(--wh);font-weight:700;font-size:14.5px;padding:0 4px}
+.chips button[aria-pressed="true"]{background:var(--ink);color:var(--ye);text-decoration:line-through;text-decoration-thickness:2px}
+.crow b{display:block;font-weight:800;margin-bottom:4px}
+.info{background:var(--pk);border:var(--bd);border-radius:14px;padding:8px 12px;font-size:14px;font-weight:600}
+
+/* Spiel */
+.bar2{display:flex;justify-content:space-between;align-items:center;min-height:40px;gap:8px}
+.pill{min-height:40px;border:var(--bd);border-radius:999px;background:var(--wh);box-shadow:var(--sh);font-weight:800;font-size:15px;padding:0 14px}
+.turn{font-weight:800;font-size:15px}
+.table{position:relative;flex:1;min-height:140px}
+.table::before{content:"";position:absolute;left:50%;top:50%;height:min(64%,250px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:var(--co2);border:2.5px dashed var(--ink)}
+.bottle{position:absolute;left:50%;top:50%;height:min(70%,260px);aspect-ratio:1;transform:translate(-50%,-50%) rotate(var(--rot,0deg));transition:transform 2.6s cubic-bezier(.12,.7,.18,1);pointer-events:none}
+.bottle.now{transition:none}
+.seat{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:1px;z-index:1}
+.seat b{display:block;max-width:96px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:5px 12px;border-radius:999px;background:var(--wh);border:var(--bd);box-shadow:var(--sh);font-weight:700;font-size:15px}
+.seat small{font-size:12.5px;font-weight:700;color:var(--mut)}
+.seat.a b{box-shadow:var(--sh),0 0 0 4px var(--ye)}
+.seat.b b{background:var(--ink);color:var(--ye)}
+.card{background:var(--ye);border:var(--bd);border-radius:22px;box-shadow:5px 5px 0 var(--ink);padding:13px 16px 14px;transform:rotate(-1deg)}
+.card.m{background:var(--ink);color:var(--wh)}
+.card.m .ctype,.card.m .pts{color:var(--pk)}
+.ctype{display:flex;justify-content:space-between;gap:8px;font-size:13.5px;font-weight:800;color:var(--mut)}
+.ctext{font-weight:800;font-size:24px;line-height:1.16;letter-spacing:-.01em;margin:5px 0 6px}
+.ctext.long{font-size:21px}
+.ctext .nm{display:inline-block;padding:0 6px;border-radius:8px;background:var(--wh);color:var(--ink);border:2px solid var(--ink);line-height:1.15}
+.ctext .nm.q{background:var(--pk);min-width:2.2em;text-align:center}
+.pts{font-size:13.5px;font-weight:700;color:var(--mut)}
+.acts{display:grid;grid-template-columns:repeat(var(--n,1),1fr);gap:10px}
+.acts .wide{grid-column:1/-1}
+
+/* Stufe, Ende */
+.lvlscr{justify-content:center;align-items:center;text-align:center;gap:14px}
+.lvlscr img{width:150px;height:150px}
+.lvlscr .lead{max-width:30ch}
+.rank{list-style:none;padding:0}
+.rank li{display:flex;align-items:center;gap:12px;background:var(--wh);border:var(--bd);border-radius:14px;box-shadow:var(--sh);padding:8px 14px;font-weight:800;font-size:18px;flex:none}
+.rank li.first{background:var(--ye);font-size:21px}
+.rank .pl-n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rank .pl-p{font-size:15px;color:var(--mut)}
+.rank .pl-r{width:2.2em;font-size:15px}
+
+/* Modal, Toast */
+#modal{position:fixed;inset:0;background:rgba(43,15,26,.55);display:grid;place-items:center;padding:16px;z-index:10}
+#modal[hidden]{display:none}
+.mbox{width:100%;max-width:420px;max-height:calc(100dvh - 32px);overflow:auto;background:var(--pk);border:var(--bd);border-radius:22px;box-shadow:5px 5px 0 var(--ink);padding:18px;display:flex;flex-direction:column;gap:12px}
+.mbox h2{font-size:24px}
+.mbox ul{padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:15px}
+#toast{position:fixed;left:50%;top:calc(max(14px,env(safe-area-inset-top)) + 58px);pointer-events:none;transform:translateX(-50%);background:var(--ink);color:var(--ye);font-weight:800;padding:10px 16px;border-radius:14px;z-index:20;max-width:calc(100% - 32px);text-align:center}
+#toast[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){.bottle{transition-duration:.15s}.btn:active:not(:disabled){transform:none}}
+@media (max-height:680px){h1{font-size:44px}.logo img{width:80px;height:80px}.ctext{font-size:22px}.ctext.long{font-size:19px}.lvlscr img{width:120px;height:120px}.cover img{width:96px;height:96px}}
+</style>
+</head>
+<body>
+<main>
+  <section class="scr" id="start" hidden></section>
+  <section class="scr" id="setup" hidden></section>
+  <section class="scr" id="q" hidden></section>
+  <section class="scr lvlscr" id="lvl" hidden></section>
+  <section class="scr" id="game" hidden></section>
+  <section class="scr" id="end" hidden></section>
+</main>
+<div id="modal" hidden role="dialog" aria-modal="true"><div class="mbox" id="mbox"></div></div>
+<div id="toast" hidden role="status" aria-live="polite"></div>
+
+<!-- Daten: wird von tools/build_app.py aus karten-matrix.md und fragen.md befüllt. Nicht von Hand ändern. -->
+<script id="data" type="application/json">{"T":[{"id":"Hand|streicheln","stufe":1,"stelle":"Hand","text":"{A}, streichle {B} an der Hand.","leicht":true,"bonus":false},{"id":"Hand|Kuss","stufe":1,"stelle":"Hand","text":"{A}, küss {B} auf die Hand.","leicht":true,"bonus":false},{"id":"Arm|streicheln","stufe":1,"stelle":"Arm","text":"{A}, streichle {B} am Arm.","leicht":true,"bonus":false},{"id":"Arm|mit dem Gesicht entlangstreichen","stufe":1,"stelle":"Arm","text":"{A}, streich {B} mit deinem Gesicht am Arm entlang.","leicht":true,"bonus":false},{"id":"Arm|mit den Lippen berühren","stufe":1,"stelle":"Arm","text":"{A}, berühre {B} mit den Lippen am Arm.","leicht":true,"bonus":false},{"id":"Arm|Kuss","stufe":1,"stelle":"Arm","text":"{A}, küss {B} am Arm.","leicht":true,"bonus":false},{"id":"Arm|Kuss-Spur","stufe":1,"stelle":"Arm","text":"{A}, zieh eine Spur aus Küssen über den Arm von {B}.","leicht":true,"bonus":false},{"id":"Arm|beißen","stufe":1,"stelle":"Arm","text":"{A}, beiß {B} zärtlich am Arm.","leicht":true,"bonus":false},{"id":"Wange|mit dem Gesicht entlangstreichen","stufe":1,"stelle":"Wange","text":"{A}, streich {B} mit deinem Gesicht an der Wange entlang.","leicht":true,"bonus":false},{"id":"Wange|mit den Lippen berühren","stufe":1,"stelle":"Wange","text":"{A}, berühre {B} mit den Lippen an der Wange.","leicht":true,"bonus":false},{"id":"Wange|Kuss","stufe":1,"stelle":"Wange","text":"{A}, küss {B} auf die Wange.","leicht":true,"bonus":false},{"id":"Nacken|mit der Hand berühren","stufe":1,"stelle":"Nacken","text":"{A}, berühre {B} mit der Hand im Nacken.","leicht":false,"bonus":false},{"id":"Nacken|mit einem Finger streicheln","stufe":1,"stelle":"Nacken","text":"{A}, streichle {B} mit einem Finger im Nacken.","leicht":false,"bonus":false},{"id":"Nacken|streicheln","stufe":1,"stelle":"Nacken","text":"{A}, streichle {B} im Nacken.","leicht":false,"bonus":false},{"id":"Nacken|massieren","stufe":1,"stelle":"Nacken","text":"{A}, massiere {B_gen} Nacken.","leicht":false,"bonus":false},{"id":"Nacken|mit dem Gesicht entlangstreichen","stufe":1,"stelle":"Nacken","text":"{A}, streich {B} mit deinem Gesicht im Nacken entlang.","leicht":false,"bonus":false},{"id":"Nacken|mit den Lippen berühren","stufe":1,"stelle":"Nacken","text":"{A}, berühre {B} mit den Lippen im Nacken.","leicht":false,"bonus":false},{"id":"Nacken|Kuss","stufe":1,"stelle":"Nacken","text":"{A}, küss {B} im Nacken.","leicht":false,"bonus":false},{"id":"Hals|mit der Hand berühren","stufe":1,"stelle":"Hals","text":"{A}, berühre {B} mit der Hand am Hals.","leicht":false,"bonus":false},{"id":"Hals|mit einem Finger streicheln","stufe":1,"stelle":"Hals","text":"{A}, streichle {B} mit einem Finger am Hals.","leicht":false,"bonus":false},{"id":"Hals|streicheln","stufe":1,"stelle":"Hals","text":"{A}, streichle {B} am Hals.","leicht":false,"bonus":false},{"id":"Hals|mit den Lippen berühren","stufe":1,"stelle":"Hals","text":"{A}, berühre {B} mit den Lippen am Hals.","leicht":false,"bonus":false},{"id":"oberer Rücken|mit der Hand berühren","stufe":1,"stelle":"oberer Rücken","text":"{A}, berühre {B} mit der Hand am oberen Rücken.","leicht":false,"bonus":false},{"id":"oberer Rücken|streicheln","stufe":1,"stelle":"oberer Rücken","text":"{A}, streichle {B} am oberen Rücken.","leicht":false,"bonus":false},{"id":"oberer Rücken|massieren","stufe":1,"stelle":"oberer Rücken","text":"{A}, massiere {B} am oberen Rücken.","leicht":false,"bonus":false},{"id":"oberer Rücken|mit den Lippen berühren","stufe":1,"stelle":"oberer Rücken","text":"{A}, berühre {B} mit den Lippen am oberen Rücken.","leicht":false,"bonus":false},{"id":"oberer Rücken|Kuss","stufe":1,"stelle":"oberer Rücken","text":"{A}, küss {B} am oberen Rücken.","leicht":false,"bonus":false},{"id":"unterer Rücken|streicheln","stufe":1,"stelle":"unterer Rücken","text":"{A}, streichle {B} am unteren Rücken.","leicht":false,"bonus":false},{"id":"unterer Rücken|mit den Lippen berühren","stufe":1,"stelle":"unterer Rücken","text":"{A}, berühre {B} mit den Lippen am unteren Rücken.","leicht":false,"bonus":false},{"id":"Oberschenkel außen|mit der Hand berühren","stufe":1,"stelle":"Oberschenkel außen","text":"{A}, berühre {B} mit der Hand außen am Oberschenkel.","leicht":false,"bonus":false},{"id":"Oberschenkel außen|mit einem Finger streicheln","stufe":1,"stelle":"Oberschenkel außen","text":"{A}, streichle {B} mit einem Finger außen am Oberschenkel.","leicht":false,"bonus":false},{"id":"Oberschenkel außen|streicheln","stufe":1,"stelle":"Oberschenkel außen","text":"{A}, streichle {B} außen am Oberschenkel.","leicht":false,"bonus":false},{"id":"Oberschenkel außen|mit dem Gesicht entlangstreichen","stufe":1,"stelle":"Oberschenkel außen","text":"{A}, streich {B} mit deinem Gesicht außen am Oberschenkel entlang.","leicht":false,"bonus":false},{"id":"Oberschenkel außen|mit den Lippen berühren","stufe":1,"stelle":"Oberschenkel außen","text":"{A}, berühre {B} mit den Lippen außen am Oberschenkel.","leicht":false,"bonus":false},{"id":"Oberschenkel außen|Kuss","stufe":1,"stelle":"Oberschenkel außen","text":"{A}, küss {B} außen am Oberschenkel.","leicht":false,"bonus":false},{"id":"Oberschenkel außen|Kuss-Spur","stufe":1,"stelle":"Oberschenkel außen","text":"{A}, zieh eine Spur aus Küssen über die Außenseite des Oberschenkels von {B}.","leicht":false,"bonus":false},{"id":"Oberschenkel außen|beißen","stufe":1,"stelle":"Oberschenkel außen","text":"{A}, beiß {B} zärtlich außen am Oberschenkel.","leicht":false,"bonus":false},{"id":"um den Po herum|mit der Hand berühren","stufe":1,"stelle":"um den Po herum","text":"{A}, berühre {B} mit der Hand rund um den Po.","leicht":false,"bonus":false},{"id":"um den Po herum|streicheln","stufe":1,"stelle":"um den Po herum","text":"{A}, streichle {B} rund um den Po.","leicht":false,"bonus":false},{"id":"um den Po herum|mit dem Gesicht entlangstreichen","stufe":1,"stelle":"um den Po herum","text":"{A}, streich {B} mit deinem Gesicht rund um den Po entlang.","leicht":false,"bonus":false},{"id":"Po|mit der Hand berühren","stufe":1,"stelle":"Po","text":"{A}, berühre {B} mit der Hand am Po.","leicht":false,"bonus":false},{"id":"Po|mit einem Finger streicheln","stufe":1,"stelle":"Po","text":"{A}, streichle {B} mit einem Finger am Po.","leicht":false,"bonus":false},{"id":"Po|streicheln","stufe":1,"stelle":"Po","text":"{A}, streichle {B} am Po.","leicht":false,"bonus":false},{"id":"Po|Klaps","stufe":1,"stelle":"Po","text":"{A}, gib {B} einen Klaps auf den Po.","leicht":false,"bonus":false},{"id":"Wange|Kuss-Spur","stufe":2,"stelle":"Wange","text":"{A}, zieh eine Spur aus Küssen über die Wange von {B}.","leicht":false,"bonus":false},{"id":"Lippen|mit dem Gesicht annähern, nicht berühren","stufe":2,"stelle":"Lippen","text":"{A}, komm mit deinem Gesicht ganz nah an die Lippen von {B} – berühre {B} erst am Ende ganz leicht.","leicht":false,"bonus":false},{"id":"Lippen|Kuss","stufe":2,"stelle":"Lippen","text":"{A}, küss {B} auf die Lippen.","leicht":false,"bonus":false},{"id":"Mund|Kuss","stufe":2,"stelle":"Mund","text":"{A}, küss {B} auf den Mund.","leicht":false,"bonus":false},{"id":"Nacken|Kuss-Spur","stufe":2,"stelle":"Nacken","text":"{A}, zieh eine Spur aus Küssen über den Nacken von {B}.","leicht":false,"bonus":false},{"id":"Nacken|beißen","stufe":2,"stelle":"Nacken","text":"{A}, beiß {B} zärtlich im Nacken.","leicht":false,"bonus":false},{"id":"Ohr|mit den Lippen berühren","stufe":2,"stelle":"Ohr","text":"{A}, berühre {B} mit den Lippen am Ohr.","leicht":false,"bonus":false},{"id":"Ohr|beißen","stufe":2,"stelle":"Ohr","text":"{A}, beiß {B} zärtlich am Ohr.","leicht":false,"bonus":false},{"id":"Hals|mit dem Gesicht annähern, nicht berühren","stufe":2,"stelle":"Hals","text":"{A}, komm mit deinem Gesicht ganz nah an den Hals von {B} – berühre {B} erst am Ende ganz leicht.","leicht":false,"bonus":false},{"id":"Hals|mit dem Gesicht entlangstreichen","stufe":2,"stelle":"Hals","text":"{A}, streich {B} mit deinem Gesicht am Hals entlang.","leicht":false,"bonus":false},{"id":"Hals|Kuss","stufe":2,"stelle":"Hals","text":"{A}, küss {B} am Hals.","leicht":false,"bonus":false},{"id":"Hals|Kuss-Spur","stufe":2,"stelle":"Hals","text":"{A}, zieh eine Spur aus Küssen über den Hals von {B}.","leicht":false,"bonus":false},{"id":"Hals|beißen","stufe":2,"stelle":"Hals","text":"{A}, beiß {B} zärtlich am Hals.","leicht":false,"bonus":false},{"id":"oberer Rücken|mit dem Gesicht entlangstreichen","stufe":2,"stelle":"oberer Rücken","text":"{A}, streich {B} mit deinem Gesicht am oberen Rücken entlang.","leicht":false,"bonus":false},{"id":"oberer Rücken|Kuss-Spur","stufe":2,"stelle":"oberer Rücken","text":"{A}, zieh eine Spur aus Küssen über den oberen Rücken von {B}.","leicht":false,"bonus":false},{"id":"unterer Rücken|mit einem Finger streicheln","stufe":2,"stelle":"unterer Rücken","text":"{A}, streichle {B} mit einem Finger am unteren Rücken.","leicht":false,"bonus":false},{"id":"unterer Rücken|mit dem Gesicht entlangstreichen","stufe":2,"stelle":"unterer Rücken","text":"{A}, streich {B} mit deinem Gesicht am unteren Rücken entlang.","leicht":false,"bonus":false},{"id":"unterer Rücken|Kuss","stufe":2,"stelle":"unterer Rücken","text":"{A}, küss {B} am unteren Rücken.","leicht":false,"bonus":false},{"id":"Oberschenkel innen|mit der Hand berühren","stufe":2,"stelle":"Oberschenkel innen","text":"{A}, berühre {B} mit der Hand an der Innenseite des Oberschenkels.","leicht":false,"bonus":false},{"id":"Oberschenkel innen|mit einem Finger streicheln","stufe":2,"stelle":"Oberschenkel innen","text":"{A}, streichle {B} mit einem Finger an der Innenseite des Oberschenkels.","leicht":false,"bonus":false},{"id":"Oberschenkel innen|streicheln","stufe":2,"stelle":"Oberschenkel innen","text":"{A}, streichle {B} an der Innenseite des Oberschenkels.","leicht":false,"bonus":false},{"id":"Oberschenkel innen|mit dem Gesicht annähern, nicht berühren","stufe":2,"stelle":"Oberschenkel innen","text":"{A}, komm mit deinem Gesicht ganz nah an die Innenseite des Oberschenkels von {B} – berühre {B} erst am Ende ganz leicht.","leicht":false,"bonus":false},{"id":"Oberschenkel innen|mit dem Gesicht entlangstreichen","stufe":2,"stelle":"Oberschenkel innen","text":"{A}, streich {B} mit deinem Gesicht an der Innenseite des Oberschenkels entlang.","leicht":false,"bonus":false},{"id":"Oberschenkel innen|mit den Lippen berühren","stufe":2,"stelle":"Oberschenkel innen","text":"{A}, berühre {B} mit den Lippen an der Innenseite des Oberschenkels.","leicht":false,"bonus":false},{"id":"Oberschenkel innen|Kuss","stufe":2,"stelle":"Oberschenkel innen","text":"{A}, küss {B} an der Innenseite des Oberschenkels.","leicht":false,"bonus":false},{"id":"Oberschenkel innen|Kuss-Spur","stufe":2,"stelle":"Oberschenkel innen","text":"{A}, zieh eine Spur aus Küssen über die Innenseite des Oberschenkels von {B}.","leicht":false,"bonus":false},{"id":"Oberschenkel innen|beißen","stufe":2,"stelle":"Oberschenkel innen","text":"{A}, beiß {B} zärtlich an der Innenseite des Oberschenkels.","leicht":false,"bonus":false},{"id":"um den Bauchnabel herum|mit der Hand berühren","stufe":2,"stelle":"um den Bauchnabel herum","text":"{A}, berühre {B} mit der Hand rund um den Bauchnabel.","leicht":false,"bonus":false},{"id":"um den Bauchnabel herum|mit einem Finger streicheln","stufe":2,"stelle":"um den Bauchnabel herum","text":"{A}, streichle {B} mit einem Finger rund um den Bauchnabel.","leicht":false,"bonus":false},{"id":"um den Bauchnabel herum|streicheln","stufe":2,"stelle":"um den Bauchnabel herum","text":"{A}, streichle {B} rund um den Bauchnabel.","leicht":false,"bonus":false},{"id":"um den Bauchnabel herum|mit dem Gesicht annähern, nicht berühren","stufe":2,"stelle":"um den Bauchnabel herum","text":"{A}, komm mit deinem Gesicht ganz nah an die Haut rund um den Bauchnabel von {B} – berühre {B} erst am Ende ganz leicht.","leicht":false,"bonus":false},{"id":"um den Bauchnabel herum|mit den Lippen berühren","stufe":2,"stelle":"um den Bauchnabel herum","text":"{A}, berühre {B} mit den Lippen rund um den Bauchnabel.","leicht":false,"bonus":false},{"id":"um den Bauchnabel herum|Kuss","stufe":2,"stelle":"um den Bauchnabel herum","text":"{A}, küss {B} rund um den Bauchnabel.","leicht":false,"bonus":false},{"id":"um den Bauchnabel herum|Kuss-Spur","stufe":2,"stelle":"um den Bauchnabel herum","text":"{A}, zieh eine Spur aus Küssen über die Haut rund um den Bauchnabel von {B}.","leicht":false,"bonus":false},{"id":"um die Brust herum|mit einem Finger streicheln","stufe":2,"stelle":"um die Brust herum","text":"{A}, streichle {B} mit einem Finger rund um die Brust.","leicht":false,"bonus":false},{"id":"um die Brust herum|streicheln","stufe":2,"stelle":"um die Brust herum","text":"{A}, streichle {B} rund um die Brust.","leicht":false,"bonus":false},{"id":"um die Brust herum|mit dem Gesicht annähern, nicht berühren","stufe":2,"stelle":"um die Brust herum","text":"{A}, komm mit deinem Gesicht ganz nah an die Haut rund um die Brust von {B} – berühre {B} erst am Ende ganz leicht.","leicht":false,"bonus":false},{"id":"um die Brust herum|mit den Lippen berühren","stufe":2,"stelle":"um die Brust herum","text":"{A}, berühre {B} mit den Lippen rund um die Brust.","leicht":false,"bonus":false},{"id":"um die Brust herum|Kuss","stufe":2,"stelle":"um die Brust herum","text":"{A}, küss {B} rund um die Brust.","leicht":false,"bonus":false},{"id":"um die Brust herum|Kuss-Spur","stufe":2,"stelle":"um die Brust herum","text":"{A}, zieh eine Spur aus Küssen über die Haut rund um die Brust von {B}.","leicht":false,"bonus":false},{"id":"Brust|mit der Hand berühren","stufe":2,"stelle":"Brust","text":"{A}, berühre {B} mit der Hand an der Brust.","leicht":false,"bonus":false},{"id":"Brust|mit dem Gesicht annähern, nicht berühren","stufe":2,"stelle":"Brust","text":"{A}, komm mit deinem Gesicht ganz nah an die Brust von {B} – berühre {B} erst am Ende ganz leicht.","leicht":false,"bonus":false},{"id":"um den Po herum|mit den Lippen berühren","stufe":2,"stelle":"um den Po herum","text":"{A}, berühre {B} mit den Lippen rund um den Po.","leicht":false,"bonus":false},{"id":"um den Po herum|Kuss","stufe":2,"stelle":"um den Po herum","text":"{A}, küss {B} rund um den Po.","leicht":false,"bonus":false},{"id":"um den Po herum|Kuss-Spur","stufe":2,"stelle":"um den Po herum","text":"{A}, zieh eine Spur aus Küssen über die Haut rund um den Po von {B}.","leicht":false,"bonus":false},{"id":"um den Po herum|beißen","stufe":2,"stelle":"um den Po herum","text":"{A}, beiß {B} zärtlich rund um den Po.","leicht":false,"bonus":false},{"id":"Po|massieren","stufe":2,"stelle":"Po","text":"{A}, massiere {B} am Po.","leicht":false,"bonus":false},{"id":"Po|mit dem Gesicht entlangstreichen","stufe":2,"stelle":"Po","text":"{A}, streich {B} mit deinem Gesicht am Po entlang.","leicht":false,"bonus":false},{"id":"Mund|Zungenkuss","stufe":3,"stelle":"Mund","text":"{A}, gib {B} einen Zungenkuss.","leicht":false,"bonus":false},{"id":"Nacken|verwöhnen","stufe":3,"stelle":"Nacken","text":"{A}, verwöhne {B} im Nacken.","leicht":false,"bonus":false},{"id":"Ohr|lecken","stufe":3,"stelle":"Ohr","text":"{A}, leck {B} am Ohr.","leicht":false,"bonus":false},{"id":"Hals|lecken","stufe":3,"stelle":"Hals","text":"{A}, leck {B} am Hals.","leicht":false,"bonus":false},{"id":"oberer Rücken|lecken","stufe":3,"stelle":"oberer Rücken","text":"{A}, leck {B} am oberen Rücken.","leicht":false,"bonus":false},{"id":"unterer Rücken|Kuss-Spur","stufe":3,"stelle":"unterer Rücken","text":"{A}, zieh eine Spur aus Küssen über den unteren Rücken von {B}.","leicht":false,"bonus":false},{"id":"unterer Rücken|lecken","stufe":3,"stelle":"unterer Rücken","text":"{A}, leck {B} am unteren Rücken.","leicht":false,"bonus":false},{"id":"Oberschenkel außen|lecken","stufe":3,"stelle":"Oberschenkel außen","text":"{A}, leck {B} außen am Oberschenkel.","leicht":false,"bonus":false},{"id":"Oberschenkel innen|lecken","stufe":3,"stelle":"Oberschenkel innen","text":"{A}, leck {B} an der Innenseite des Oberschenkels.","leicht":false,"bonus":false},{"id":"Oberschenkel innen|verwöhnen","stufe":3,"stelle":"Oberschenkel innen","text":"{A}, verwöhne {B} an der Innenseite des Oberschenkels.","leicht":false,"bonus":false},{"id":"um den Bauchnabel herum|lecken","stufe":3,"stelle":"um den Bauchnabel herum","text":"{A}, leck {B} rund um den Bauchnabel.","leicht":false,"bonus":false},{"id":"um die Brust herum|lecken","stufe":3,"stelle":"um die Brust herum","text":"{A}, leck {B} rund um die Brust.","leicht":false,"bonus":true},{"id":"Brust|mit einem Finger streicheln","stufe":3,"stelle":"Brust","text":"{A}, streichle {B} mit einem Finger an der Brust.","leicht":false,"bonus":true},{"id":"Brust|streicheln","stufe":3,"stelle":"Brust","text":"{A}, streichle {B} an der Brust.","leicht":false,"bonus":true},{"id":"Brust|mit dem Gesicht entlangstreichen","stufe":3,"stelle":"Brust","text":"{A}, streich {B} mit deinem Gesicht an der Brust entlang.","leicht":false,"bonus":true},{"id":"Brust|mit den Lippen berühren","stufe":3,"stelle":"Brust","text":"{A}, berühre {B} mit den Lippen an der Brust.","leicht":false,"bonus":true},{"id":"Brust|Kuss","stufe":3,"stelle":"Brust","text":"{A}, küss {B} auf die Brust.","leicht":false,"bonus":true},{"id":"Brust|Kuss-Spur","stufe":3,"stelle":"Brust","text":"{A}, zieh eine Spur aus Küssen über die Brust von {B}.","leicht":false,"bonus":true},{"id":"Brust|beißen","stufe":3,"stelle":"Brust","text":"{A}, beiß {B} zärtlich an der Brust.","leicht":false,"bonus":true},{"id":"Brust|lecken","stufe":3,"stelle":"Brust","text":"{A}, leck {B} an der Brust.","leicht":false,"bonus":true},{"id":"Brust|verwöhnen","stufe":3,"stelle":"Brust","text":"{A}, verwöhne {B} an der Brust.","leicht":false,"bonus":true},{"id":"um den Nippel herum|mit einem Finger streicheln","stufe":3,"stelle":"um den Nippel herum","text":"{A}, streichle {B} mit einem Finger rund um den Nippel.","leicht":false,"bonus":true},{"id":"um den Nippel herum|streicheln","stufe":3,"stelle":"um den Nippel herum","text":"{A}, streichle {B} rund um den Nippel.","leicht":false,"bonus":true},{"id":"um den Nippel herum|mit den Lippen berühren","stufe":3,"stelle":"um den Nippel herum","text":"{A}, berühre {B} mit den Lippen rund um den Nippel.","leicht":false,"bonus":true},{"id":"um den Nippel herum|Kuss","stufe":3,"stelle":"um den Nippel herum","text":"{A}, küss {B} rund um den Nippel.","leicht":false,"bonus":true},{"id":"um den Nippel herum|Kuss-Spur","stufe":3,"stelle":"um den Nippel herum","text":"{A}, zieh eine Spur aus Küssen über die Haut rund um den Nippel von {B}.","leicht":false,"bonus":true},{"id":"um den Nippel herum|lecken","stufe":3,"stelle":"um den Nippel herum","text":"{A}, leck {B} rund um den Nippel.","leicht":false,"bonus":true},{"id":"Nippel|mit den Lippen berühren","stufe":3,"stelle":"Nippel","text":"{A}, berühre {B} mit den Lippen am Nippel.","leicht":false,"bonus":true},{"id":"Nippel|Kuss","stufe":3,"stelle":"Nippel","text":"{A}, küss {B} auf den Nippel.","leicht":false,"bonus":true},{"id":"Nippel|beißen","stufe":3,"stelle":"Nippel","text":"{A}, beiß {B} zärtlich am Nippel.","leicht":false,"bonus":true},{"id":"Nippel|lecken","stufe":3,"stelle":"Nippel","text":"{A}, leck {B} am Nippel.","leicht":false,"bonus":true},{"id":"Nippel|verwöhnen","stufe":3,"stelle":"Nippel","text":"{A}, verwöhne {B} am Nippel.","leicht":false,"bonus":true},{"id":"Po|mit den Lippen berühren","stufe":3,"stelle":"Po","text":"{A}, berühre {B} mit den Lippen am Po.","leicht":false,"bonus":true},{"id":"Po|Kuss","stufe":3,"stelle":"Po","text":"{A}, küss {B} auf den Po.","leicht":false,"bonus":true},{"id":"Po|Kuss-Spur","stufe":3,"stelle":"Po","text":"{A}, zieh eine Spur aus Küssen über den Po von {B}.","leicht":false,"bonus":true},{"id":"Po|beißen","stufe":3,"stelle":"Po","text":"{A}, beiß {B} zärtlich am Po.","leicht":false,"bonus":true},{"id":"Po|lecken","stufe":3,"stelle":"Po","text":"{A}, leck {B} am Po.","leicht":false,"bonus":true},{"id":"Po|verwöhnen","stufe":3,"stelle":"Po","text":"{A}, verwöhne {B} am Po.","leicht":false,"bonus":true},{"id":"um den Intimbereich herum|mit der Hand berühren","stufe":3,"stelle":"um den Intimbereich herum","text":"{A}, berühre {B} mit der Hand rund um den Intimbereich.","leicht":false,"bonus":true},{"id":"um den Intimbereich herum|mit einem Finger streicheln","stufe":3,"stelle":"um den Intimbereich herum","text":"{A}, streichle {B} mit einem Finger rund um den Intimbereich.","leicht":false,"bonus":true},{"id":"um den Intimbereich herum|streicheln","stufe":3,"stelle":"um den Intimbereich herum","text":"{A}, streichle {B} rund um den Intimbereich.","leicht":false,"bonus":true},{"id":"um den Intimbereich herum|mit dem Gesicht annähern, nicht berühren","stufe":3,"stelle":"um den Intimbereich herum","text":"{A}, komm mit deinem Gesicht ganz nah an die Haut rund um den Intimbereich von {B} – berühre {B} erst am Ende ganz leicht.","leicht":false,"bonus":true},{"id":"um den Intimbereich herum|mit den Lippen berühren","stufe":3,"stelle":"um den Intimbereich herum","text":"{A}, berühre {B} mit den Lippen rund um den Intimbereich.","leicht":false,"bonus":true},{"id":"um den Intimbereich herum|Kuss","stufe":3,"stelle":"um den Intimbereich herum","text":"{A}, küss {B} rund um den Intimbereich.","leicht":false,"bonus":true},{"id":"um den Intimbereich herum|Kuss-Spur","stufe":3,"stelle":"um den Intimbereich herum","text":"{A}, zieh eine Spur aus Küssen über die Haut rund um den Intimbereich von {B}.","leicht":false,"bonus":true},{"id":"um den Intimbereich herum|lecken","stufe":3,"stelle":"um den Intimbereich herum","text":"{A}, leck {B} rund um den Intimbereich.","leicht":false,"bonus":true},{"id":"um den Intimbereich herum|verwöhnen","stufe":3,"stelle":"um den Intimbereich herum","text":"{A}, verwöhne {B} rund um den Intimbereich.","leicht":false,"bonus":true},{"id":"Intimbereich|mit der Hand berühren","stufe":3,"stelle":"Intimbereich","text":"{A}, berühre {B} mit der Hand im Intimbereich.","leicht":false,"bonus":true},{"id":"Intimbereich|mit einem Finger streicheln","stufe":3,"stelle":"Intimbereich","text":"{A}, streichle {B} mit einem Finger im Intimbereich.","leicht":false,"bonus":true},{"id":"Intimbereich|streicheln","stufe":3,"stelle":"Intimbereich","text":"{A}, streichle {B} im Intimbereich.","leicht":false,"bonus":true},{"id":"Intimbereich|mit den Lippen berühren","stufe":3,"stelle":"Intimbereich","text":"{A}, berühre {B} mit den Lippen im Intimbereich.","leicht":false,"bonus":true},{"id":"Intimbereich|Kuss","stufe":3,"stelle":"Intimbereich","text":"{A}, küss {B} im Intimbereich.","leicht":false,"bonus":true},{"id":"Intimbereich|Kuss-Spur","stufe":3,"stelle":"Intimbereich","text":"{A}, zieh eine Spur aus Küssen über den Intimbereich von {B}.","leicht":false,"bonus":true},{"id":"Intimbereich|lecken","stufe":3,"stelle":"Intimbereich","text":"{A}, leck {B} im Intimbereich.","leicht":false,"bonus":true},{"id":"Intimbereich|verwöhnen","stufe":3,"stelle":"Intimbereich","text":"{A}, verwöhne {B} im Intimbereich.","leicht":false,"bonus":true}],"Q":["Licht an oder Licht aus?","Langsam und zärtlich oder schnell und leidenschaftlich?","Hotelzimmer oder Rücksitz?","Schlafzimmer oder ein Ort, an dem man erwischt werden könnte?","Langes Vorspiel oder direkt zur Sache?","Lieber oben oder unten?","Wo war der ungewöhnlichste Ort, an dem du Sex hattest?","Welche Stellung ist dein Favorit?","Wie sieht für dich das perfekte Vorspiel aus?","Welches Wort beim Dirty Talk macht dich an?","Was ist für dich sexyer: ein Blick oder eine Berührung?","Welche Farbe hat deine Unterwäsche heute?","Womit raubt man dir am einfachsten den Verstand?","Po oder Brust?","BH anlassen oder sofort aus?","Kratzen oder Streicheln?","Haare ziehen: ja oder nein?","Leichtes Würgen: reizt dich das oder gar nicht?","Dominant oder devot?","Einmal lang oder mehrmals kurz?","Mit Kleidung anfangen oder direkt nackt?","Beim Sex viel küssen oder wenig?","Tisch oder Wand?","Im Spiegel hinschauen oder wegschauen?","Klaps auf den Po: ja oder nein?","Beißen: zärtlich oder gar nicht?","Flüstern oder laut sagen, was man will?","Welches Körperteil schaust du dir zuerst an?","Welche Uhrzeit ist die beste für Sex?","Missionar oder Doggy?","Missionar oder Reiterstellung?","Missionar oder Reiterstellung rückwärts?","Missionar oder Beine auf den Schultern?","Missionar oder 69?","Doggy oder Reiterstellung?","Doggy oder Reiterstellung rückwärts?","Doggy oder Beine auf den Schultern?","Doggy oder 69?","Reiterstellung oder Reiterstellung rückwärts?","Reiterstellung oder Beine auf den Schultern?","Reiterstellung oder 69?","Reiterstellung rückwärts oder Beine auf den Schultern?","Reiterstellung rückwärts oder 69?","Beine auf den Schultern oder 69?"],"X":{"1":"{A}, lass dich von {B} bis auf die Unterwäsche und zwei weitere Teile ausziehen – ein Teil untenrum, ein Oberteil.","2":"{A}, lass dich von {B} bis auf die Unterwäsche und ein Teil untenrum ausziehen.","3":"{A}, lass dich von {B} bis auf die Unterwäsche ausziehen."},"XN":{"1":3,"2":2,"3":1},"G":[["Hand",["Hand"]],["Arm",["Arm"]],["Wange",["Wange"]],["Ohr",["Ohr"]],["Mund",["Lippen","Mund"]],["Nacken",["Nacken"]],["Hals",["Hals"]],["Rücken",["oberer Rücken","unterer Rücken"]],["Oberschenkel",["Oberschenkel außen","Oberschenkel innen"]],["Bauch",["um den Bauchnabel herum"]],["Brust",["um die Brust herum","Brust"]],["Nippel",["um den Nippel herum","Nippel"]],["Po",["um den Po herum","Po"]],["Intimbereich",["um den Intimbereich herum","Intimbereich"]]]}</script>
+<script>
+{
+/* ---------- Daten ---------- */
+const D=JSON.parse(document.getElementById("data").textContent);
+const T=D.T,Q=D.Q,X=D.X,XN=D.XN,GROUPS=D.G;
+const GOF={};GROUPS.forEach(([g,ps])=>ps.forEach(p=>GOF[p]=g));
+const LV=["","Flirty","Prickelnd","Spicy"];
+const IMG={1:"assets/app/kirschen.webp",2:"assets/app/lippen.webp",3:"assets/app/chili.webp",p:"assets/app/flamme.webp",m:"assets/app/augenbinde.webp",b:"assets/app/flasche.webp"};
+const KEY="spiceitup.v4";
+const XSHORT={1:"die Unterwäsche und zwei weitere Teile",2:"die Unterwäsche und ein Teil untenrum",3:"die Unterwäsche"};
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches,SPIN_MS=RM?200:2700;
+
+/* ---------- Helfer ---------- */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||S.v!==4)S=fresh();
+function fresh(){return{v:4,screen:"start",ed:"x",draft:["","",""],max:3,adult:false,players:[],want:{},tabMe:{},tabOt:{},q:null,g:null}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const P=()=>S.players,ids=()=>S.players.map(p=>p.id);
+const nm=id=>(S.players.find(p=>p.id===id)||{}).name||"?";
+const gen=n=>/(s|ß|x|z|ce)$/i.test(n)?n+"’":n+"s";
+const others=a=>ids().filter(i=>i!==a);
+const idx=id=>ids().indexOf(id);
+const couple=()=>S.ed==="c";
+let tT;function toast(t){const e=$("toast");e.textContent=t;e.hidden=false;clearTimeout(tT);tT=setTimeout(()=>e.hidden=true,2600)}
+
+/* ---------- Regeln: Zustimmung, Tabus, Kartenwahl ---------- */
+// Vereinbarung zwischen a und b: 0 Nein, 1 Abgeschwächt, 2 Voll. Es gilt der kleinere Wert (Couple: immer Voll).
+function lp(a,b){return couple()?2:Math.min(S.want[a+">"+b]??0,S.want[b+">"+a]??0)}
+// Darf a die Aufgabe t mit b in Stufe L machen? Stufe passend zur Vereinbarung und Tabus (F4/F5).
+function okT(t,a,b,L){
+  const v=lp(a,b);if(!v)return false;
+  if(v===2){if(t.stufe!==L)return false}
+  else if(L===1?!(t.stufe===1&&t.leicht):t.stufe!==L-1)return false;
+  const g=GOF[t.stelle];
+  return !(S.tabMe[b]||[]).includes(g)&&!(S.tabOt[a]||[]).includes(g);
+}
+// Zufällig ohne Wiederholung, bis der Vorrat erschöpft ist
+function pickFrom(list,key){
+  const g=S.g,fr=list.filter(x=>!g.used.includes(key(x)));
+  if(!fr.length){const ks=new Set(list.map(key));g.used=g.used.filter(u=>!ks.has(u))}
+  const x=rnd(fr.length?fr:list);g.used.push(key(x));return x;
+}
+// Flasche: gewichtet nach Zügen seit der letzten Wahl
+function pickB(c){
+  const g=S.g,w=c.map(b=>1+Math.min(6,g.ctr-(g.last[b]??-99)));
+  let r=Math.random()*w.reduce((s,x)=>s+x,0);
+  for(let i=0;i<c.length;i++)if((r-=w[i])<0)return c[i];
+  return c[c.length-1];
+}
+const taskOf=id=>T.find(t=>t.id===id);
+
+/* ---------- Spielstand ---------- */
+function lvlInit(){
+  const u={},tu={};ids().forEach(i=>{u[i]=Math.floor(Math.random()*3);tu[i]=0});
+  return{turns:tu,undress:u,spins:0,tms:0,t0:null,asked:false,phase:"play",mys:null,card:null};
+}
+function newGame(){
+  S.g=Object.assign({L:1,plus:false,act:0,ctr:0,pts:{},last:{},used:[],rot:0},lvlInit());
+  ids().forEach(i=>S.g.pts[i]=0);
+}
+// Spielzeit läuft nur im Spielbildschirm, außerhalb der Mystery-Runde, ohne offenes Fenster und bei sichtbarer Seite
+function sync(){
+  const g=S.g;if(!g)return;const now=Date.now();
+  if(g.t0)g.tms+=Math.max(0,now-g.t0);
+  g.t0=(S.screen==="game"&&g.phase==="play"&&!document.hidden&&$("modal").hidden)?now:null;
+}
+
+/* ---------- Normaler Zug: 1. Tippen Aufgabe, 2. Tippen Flasche ---------- */
+function draw(){
+  const g=S.g,n=P().length;
+  for(let k=0;k<n;k++){
+    const A=ids()[g.act],c=cardFor(A);
+    if(c){g.card=c;if(k)toast(k===1?"Eine Person übersprungen: keine passende Aufgabe.":`${k} Personen übersprungen: keine passende Aufgabe.`);return}
+    g.act=(g.act+1)%n;
+  }
+  g.card={k:"none"};
+}
+function cardFor(A){
+  const g=S.g,L=g.L,oth=others(A);
+  // Ausziehen: einmal pro Stufe (nicht in Spicy+), in einem der ersten 3 eigenen Züge (E4)
+  if(!g.plus&&g.undress[A]>=0&&g.turns[A]>=g.undress[A]){
+    const c=oth.filter(b=>lp(A,b)>=1);
+    if(c.length)return mk({k:"x",id:"x"+L,A,cand:c});
+    g.undress[A]=-1;
+  }
+  const tasks=T.filter(t=>oth.some(b=>okT(t,A,b,L)));
+  if(L===1&&(!tasks.length||Math.random()<.35)){
+    const i=pickFrom(Q.map((_,i)=>i),i=>"q"+i);
+    return{k:"q",id:"q"+i,A,B:null,st:"ready"};
+  }
+  if(!tasks.length)return null;
+  const t=pickFrom(tasks,t=>t.id);
+  return mk({k:"t",id:t.id,A,cand:oth.filter(b=>okT(t,A,b,L))});
+}
+// Couple Edition: keine Flasche, die Partner:in steht fest
+function mk(c){return couple()?Object.assign(c,{B:c.cand[0],st:"ready"}):Object.assign(c,{B:null,st:"shown"})}
+function spin(){
+  const g=S.g,c=g.card;if(!c||c.st!=="shown")return;
+  const B=pickB(c.cand);c.B=B;c.st="spin";
+  const n=P().length,th=idx(B)*360/n,cur=g.rot,norm=((cur%360)+360)%360;
+  g.rot=cur-norm+360*(RM?1:4)+th+(Math.random()*16-8);
+  save();render();
+  setTimeout(()=>{if(S.g!==g||g.card!==c)return;c.st=g.phase==="mys"?"eyes":"ready";g.last[B]=g.ctr;save();render()},SPIN_MS);
+}
+function done(bonus){
+  const g=S.g,c=g.card;if(!c||c.st!=="ready")return;
+  let a=2,b=1;if(c.k==="q"){a=1;b=0}if(c.k==="m"){a=3;b=2}if(bonus){a++;b++}
+  g.pts[c.A]+=a;if(c.B)g.pts[c.B]+=b;
+  if(c.k==="x")g.undress[c.A]=-1;
+  endTurn(`${nm(c.A)} +${a}`+(c.B&&b?`, ${nm(c.B)} +${b}`:""));
+}
+function pass(){const c=S.g.card;if(!c||c.k==="x"||(c.st!=="ready"&&c.st!=="shown"))return;endTurn(`${nm(c.A)} passt – 0 Punkte`)}
+function already(){
+  const g=S.g,c=g.card;if(!c||c.k!=="x"||c.st==="spin")return;
+  g.undress[c.A]=-1;const n=cardFor(c.A);
+  if(!n)return endTurn("Keine andere Aufgabe möglich.");
+  g.card=n;save();render();
+}
+function endTurn(msg){
+  const g=S.g;sync();g.ctr++;
+  if(g.phase==="play"){
+    g.turns[g.card.A]++;g.spins++;g.act=(idx(g.card.A)+1)%P().length;g.card=null;toast(msg);save();render();checkPrompt();
+  }else{
+    g.mys.shift();g.card=null;toast(msg);
+    if(!nextMys())return endLevel();
+    save();render();
+  }
+}
+
+/* ---------- Mystery-Runde: erst Flasche, Augen zu, dann Aufgabe ---------- */
+function startMystery(){
+  const g=S.g;if(g.L===3&&!g.plus)return;sync();
+  const o=ids(),s=g.act;g.mys=o.slice(s).concat(o.slice(0,s));g.phase="mys";g.card=null;
+  if(!nextMys())return endLevel();
+  save();render();
+}
+// Erste Person in der Warteschlange, die mit jemandem eine passende Aufgabe hat
+function nextMys(){
+  const g=S.g;
+  while(g.mys.length){const A=g.mys[0];if(mysCand(A).length){g.act=idx(A);return true}g.mys.shift()}
+  return false;
+}
+const mysCand=A=>others(A).filter(b=>T.some(t=>okT(t,A,b,S.g.L)));
+function mysTap(){
+  const g=S.g;if(g.card)return;const A=g.mys[0],c=mysCand(A);
+  g.card=couple()?{k:"m",A,cand:c,B:c[0],st:"eyes"}:{k:"m",A,cand:c,B:null,st:"shown"};
+  if(couple()){save();render()}else spin();
+}
+function reveal(){
+  const g=S.g,c=g.card;if(!c||c.st!=="eyes")return;
+  const t=pickFrom(T.filter(t=>okT(t,c.A,c.B,g.L)),t=>t.id);c.id=t.id;c.st="ready";save();render();
+}
+
+/* ---------- Stufen ---------- */
+function endLevel(){
+  const g=S.g;g.card=null;
+  if(g.L<S.max){
+    Object.assign(g,lvlInit());g.L++;g.plus=false;
+    if(couple()){S.screen="lvl";save();render()}else startQuery("level");
+  }else{S.screen="end";save();render()}
+}
+function goPlus(){const g=S.g;sync();g.plus=true;g.tms=0;g.spins=0;g.asked=false;g.t0=null;S.screen="lvl";save();render()}
+function checkPrompt(){
+  const g=S.g;if(!g||S.screen!=="game"||g.phase!=="play"||g.card||g.asked||!$("modal").hidden)return;
+  const lim=g.L===3?15:30;
+  if(g.tms/60000>=lim||g.spins>=lim){g.asked=true;save();ask(true)}
+}
+// Nachfrage (automatisch) oder Knopf: Mystery-Runde bzw. Spicy+
+function ask(auto){
+  const g=S.g,toPlus=g.L===3&&!g.plus;
+  modal(toPlus
+    ?`<img class="stk" src="${IMG.p}" alt="" style="width:72px;height:72px"><h2>Bereit für Spicy+?</h2><p>${auto?"Ihr spielt schon eine Weile Spicy. ":""}Ab jetzt gibt es <b>+1 Punkt für beide</b>, wenn eine Aufgabe an Brust, Po oder Intimbereich ohne Kleidung erfüllt wird.</p><button class="btn pri" data-a="goPlus">Ja, weiter zu Spicy+</button><button class="btn" data-a="close">Noch nicht</button>`
+    :`<img class="stk" src="${IMG.m}" alt="" style="width:72px;height:72px"><h2>Zur Mystery-Runde?</h2><p>${auto?"Ihr spielt diese Stufe schon eine Weile. ":""}Jede Person ist einmal dran. Danach ${g.L<S.max?"geht es in die nächste Stufe":"kommt die Siegerehrung"}.</p><button class="btn pri" data-a="mystery">Mystery-Runde starten</button><button class="btn" data-a="close">Weiterspielen</button>`);
+}
+
+/* ---------- Verdeckte Abfrage: Tabus und Zustimmung ---------- */
+function startQuery(kind){sync();S.q={kind,order:ids(),i:0,step:"cover",back:null};S.screen="q";save();render()}
+function qNext(){
+  const q=S.q;q.i++;q.step="cover";q.back=null;
+  if(q.i<q.order.length){save();render();return}
+  S.q=null;
+  if(q.kind==="menu"){S.screen="game";toast("Angaben gespeichert.")}else S.screen="lvl";
+  save();render();
+}
+function qStep(){
+  const q=S.q;
+  if(q.step==="cover")q.step=(q.kind==="first"||couple())?"tme":"cons";
+  else if(q.step==="tme")q.step="tot";
+  else if(q.step==="tot"){if(q.back){q.step=q.back;q.back=null}else if(couple())return qNext();else q.step="cons"}
+  else if(q.step==="cons")return qNext();
+  save();render();
+}
+
+/* ---------- Darstellung ---------- */
+const SCREENS=["start","setup","q","lvl","game","end"];
+function render(){
+  sync();
+  for(const s of SCREENS)$(s).hidden=s!==S.screen;
+  ({start:rStart,setup:rSetup,q:rQ,lvl:rLvl,game:rGame,end:rEnd})[S.screen]();
+}
+function rStart(){
+  $("start").innerHTML=`<div class="logo"><h1>Spice<br>it up</h1><img src="${IMG[1]}" alt=""></div>
+  <p class="tag">Flaschendrehen für Erwachsene: Fragen, Aufgaben und eine Mystery-Runde, Stufe für Stufe.</p>
+  <button class="btn ed pri" data-a="ed:c">Couple Edition<small>Zu zweit, ohne Flasche</small></button>
+  <button class="btn ed" data-a="ed:x">Couple + X<small>Ab drei Personen, die Flasche entscheidet</small></button>`;
+}
+function setupOk(){const n=S.draft.map(x=>x.trim());return{dup:n.some((x,i)=>x&&n.indexOf(x)!==i),ok:n.every(x=>x)&&!n.some((x,i)=>n.indexOf(x)!==i)&&S.adult}}
+function rSetup(){
+  const c=couple(),d=S.draft,{dup,ok}=setupOk();
+  $("setup").innerHTML=`<div class="top"><button class="ic" data-a="home" aria-label="Zurück">←</button><h2>Wer spielt mit?</h2></div>
+  <p class="small">${c?"Couple Edition: ihr zwei.":"Couple + X: Namen in Sitzordnung, im Uhrzeigersinn."}</p>
+  <div class="list">${d.map((v,i)=>`<div class="pl"><span aria-hidden="true">${i+1}</span><input data-i="${i}" value="${esc(v)}" maxlength="14" autocomplete="off" aria-label="Name ${i+1}" placeholder="Name">${!c&&d.length>3?`<button class="x" data-a="rm:${i}" aria-label="Person ${i+1} entfernen">×</button>`:""}</div>`).join("")}
+  ${!c&&d.length<8?`<button class="btn sm" data-a="add">+ Person</button>`:""}</div>
+  <p class="small" id="dup" ${dup?"":"hidden"}><b>Jeder Name nur einmal.</b></p>
+  <div><p class="lab">Wie weit soll es gehen?</p><div class="seg" role="group" aria-label="Höchste Stufe">${[1,2,3].map(l=>`<button data-a="max:${l}" aria-pressed="${S.max===l}">bis ${LV[l]}</button>`).join("")}</div></div>
+  <label class="chk"><input type="checkbox" id="adult" ${S.adult?"checked":""}>Alle sind 18+ und spielen freiwillig.</label>
+  <button class="btn pri" data-a="go" ${ok?"":"disabled"}>Los geht’s</button>`;
+}
+function rQ(){
+  const q=S.q,me=q.order[q.i],name=esc(nm(me)),L=S.g.L,el=$("q");
+  el.classList.toggle("cover",q.step==="cover");
+  if(q.step==="cover"){
+    el.innerHTML=`<img src="${IMG.m}" alt=""><h2>Gib das Handy an ${name}.</h2><p class="lead">Nur ${name} schaut hin. Die anderen schauen weg.</p><button class="btn pri" data-a="qstep" style="align-self:stretch">Ich bin ${name}</button>`;
+    return;
+  }
+  const head=`<div class="top"><span class="lvl"><img class="stk" src="${IMG[L]}" alt="">${LV[L]}</span><span class="meta">${couple()?"Tabus":"Verdeckte Abfrage"}<br>${q.i+1} von ${q.order.length}</span></div>`;
+  if(q.step==="tme"||q.step==="tot"){
+    const key=q.step==="tme"?"tabMe":"tabOt",cur=S[key][me]||[];
+    el.innerHTML=head+`<h2>${q.step==="tme"?`${name}, wo soll dich niemand berühren?`:`${name}, wo willst du andere nicht berühren?`}</h2>
+    <p class="small">Antippen = tabu. Alles andere ist erlaubt. Gilt bis zum Spielende.</p>
+    <div class="chips grow">${GROUPS.map(([g])=>`<button data-a="tab:${key}:${esc(g)}" aria-pressed="${cur.includes(g)}">${esc(g)}</button>`).join("")}</div>
+    <button class="btn pri" data-a="qstep">${q.step==="tot"&&couple()&&!q.back?"Fertig":"Weiter"}</button>`;
+    return;
+  }
+  const o=others(me);
+  el.innerHTML=head+`<h2>${name}: wie weit mit wem?</h2>
+  <p class="small">Abgeschwächt = Aufgaben aus der Stufe darunter${L===1?" (in Flirty nur Hand, Arm, Wange)":""}. Es gilt der kleinere Wert von euch beiden. Niemand sieht deine Wahl.</p>
+  <div class="list">${o.map(b=>{const v=S.want[me+">"+b]??0;return`<div class="crow"><b>${esc(nm(b))}</b><div class="seg" role="group" aria-label="${esc(nm(b))}">${["Nein","Abgeschwächt","Voll"].map((t,j)=>`<button data-a="want:${b}:${j}" aria-pressed="${v===j}">${t}</button>`).join("")}</div></div>`}).join("")}</div>
+  <p class="info">Ausziehen in ${LV[L]}: einmal, bis auf ${XSHORT[L]}.</p>
+  <div class="row"><button class="link" data-a="tabedit">Tabus ändern</button><button class="btn pri grow" data-a="qstep">${q.i+1<q.order.length?"Fertig, weitergeben":"Fertig"}</button></div>`;
+}
+function rLvl(){
+  const g=S.g,p=g.L===3&&g.plus;
+  $("lvl").innerHTML=`<img src="${p?IMG.p:IMG[g.L]}" alt=""><p class="lead">${p?"Spicy, zweiter Teil":`Stufe ${g.L} von ${S.max}`}</p><h1 style="font-size:48px">${p?"Spicy+":LV[g.L]}</h1>
+  <p class="lead">${p?"Für Aufgaben an Brust, Po oder Intimbereich darf ausgezogen werden: <b>+1 Punkt für beide</b>, wenn ihr sie ohne Kleidung erfüllt.":`${g.L===1?"Fragen und erste Berührungen.":"Ab jetzt nur noch Aufgaben."} Jede Person wird in dieser Stufe einmal ausgezogen: bis auf ${XSHORT[g.L]}.`}</p>
+  <button class="btn pri" data-a="play" style="align-self:stretch">Los geht’s</button>`;
+}
+function fill(text,A,B){
+  const tag=v=>B?`<b class="nm">${esc(v)}</b>`:`<b class="nm q">?</b>`;
+  return esc(text).replaceAll("{A}",esc(nm(A))).replaceAll("{B_gen}",tag(gen(nm(B)))).replaceAll("{B}",tag(nm(B)));
+}
+function cardView(){
+  const g=S.g,c=g.card,L=g.L,An=c&&c.A?esc(nm(c.A)):"";
+  if(g.phase==="mys"&&(!c||c.st==="shown"||c.st==="spin")){
+    const A=esc(nm(g.mys[0]));
+    return[`<div class="card m" id="card" data-kind="mi"><div class="ctype"><span>Mystery-Runde</span><span>noch ${g.mys.length}</span></div><p class="ctext">${A} ist dran.</p><p class="pts">${couple()?"Erst schließt die Partner:in die Augen, dann kommt die Aufgabe.":"Die Flasche bestimmt, wer die Augen schließt. Dann kommt die Aufgabe."}</p></div>`,
+      [`<button class="btn pri" data-a="mys" ${c?"disabled":""}>${couple()?"Los":"Flasche drehen"}</button>`]];
+  }
+  if(!c){const A=esc(nm(ids()[g.act]));return[`<div class="card" id="card" data-kind="idle"><div class="ctype"><span>${A} ist dran</span></div><p class="ctext">${A}, zieh deine Aufgabe.</p></div>`,[`<button class="btn pri" data-a="draw">Aufgabe ziehen</button>`]]}
+  if(c.k==="none")return[`<div class="card" id="card" data-kind="none"><p class="ctext long">Für niemanden passt gerade eine Aufgabe.</p><p class="pts">Ändert eure Angaben im Menü oder geht zur Mystery-Runde.</p></div>`,[`<button class="btn" data-a="menu">Menü</button>`]];
+  if(c.st==="eyes")return[`<div class="card m" id="card" data-kind="eyes"><div class="ctype"><span>Mystery-Runde</span><span>${An} ist dran</span></div><p class="ctext"><b class="nm">${esc(nm(c.B))}</b>, schließ die Augen.</p><p class="pts">Erst wenn die Augen zu sind: ${An} tippt auf „Aufgabe zeigen“ und liest leise.</p></div>`,[`<button class="btn pri" data-a="reveal">Aufgabe zeigen</button>`]];
+  const t=(c.k==="t"||c.k==="m")?taskOf(c.id):null;
+  let text=c.k==="q"?esc(Q[+c.id.slice(1)]):c.k==="x"?fill(X[L],c.A,c.B):fill(t.text,c.A,c.B);
+  const bonus=!!(t&&t.bonus&&t.stufe===3&&L===3);
+  if(bonus&&!g.plus)text=text.replace(/\.$/," – über der Unterwäsche.");
+  const plusB=bonus&&g.plus;
+  const type=c.k==="q"?`Frage an ${An}`:c.k==="x"?"Ausziehen":c.k==="m"?"Mystery-Aufgabe":"Aufgabe";
+  const pa=c.k==="m"?3:c.k==="q"?1:2,pb=c.k==="m"?2:1;
+  const pts=c.k==="q"?`${An} +1 fürs Antworten`:`${An} +${pa}, Partner:in +${pb}${plusB?" · ohne Kleidung je +1":""}`;
+  const long=text.replace(/<[^>]+>/g,"").length>78;
+  const card=`<div class="card${c.k==="m"?" m":""}" id="card" data-kind="${c.k}" data-id="${esc(c.id)}" data-stufe="${t?t.stufe:c.k==="x"?L:1}" data-stelle="${t?esc(t.stelle):""}" data-st="${c.st}"><div class="ctype"><span>${type}</span><span>${c.k==="x"?"Passen geht hier nicht":""}</span></div>
+    <p class="ctext${long?" long":""}">${c.k==="q"?`${text}`:text}</p>
+    <p class="pts">${pts}</p></div>`;
+  const b=[];
+  if(c.st==="shown"||c.st==="spin"){
+    const dis=c.st==="spin"?"disabled":"";
+    b.push(`<button class="btn pri" data-a="spin" ${dis}>Flasche drehen</button>`);
+    if(c.k==="t")b.push(`<button class="btn" data-a="pass" ${dis}>Passen</button>`);
+    if(c.k==="x")b.push(`<button class="btn" data-a="already" ${dis}>Hab schon max. ${XN[L]} an</button>`);
+  }else if(c.k==="x"){
+    b.push(`<button class="btn pri" data-a="done">Erledigt</button>`);
+    if(couple())b.push(`<button class="btn" data-a="already">Hab schon max. ${XN[L]} an</button>`);
+  }else if(plusB){
+    b.push(`<button class="btn pri" data-a="done">Erledigt</button>`,`<button class="btn ye" data-a="bonus">Ohne Kleidung +1</button>`,`<button class="btn sm wide" data-a="pass">Passen</button>`);
+  }else b.push(`<button class="btn pri" data-a="done">${c.k==="q"?"Beantwortet":"Erledigt"}</button>`,`<button class="btn" data-a="pass">Passen</button>`);
+  return[card,b];
+}
+let prevRot=0;
+function rGame(){
+  const g=S.g,n=P().length,c=g.card,p=g.L===3&&g.plus,mys=g.phase==="mys";
+  const A=c&&c.A?c.A:(mys?g.mys[0]:ids()[g.act]),B=c&&c.B&&c.st!=="spin"&&c.st!=="shown"?c.B:null;
+  const seats=P().map((pl,i)=>{const th=i*2*Math.PI/n,x=50+40*Math.sin(th),y=50-42*Math.cos(th);
+    return`<div class="seat${pl.id===A?" a":""}${pl.id===B?" b":""}" data-id="${pl.id}" style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%"><b>${esc(pl.name)}</b><small>${g.pts[pl.id]} P</small></div>`}).join("");
+  const [card,btns]=cardView();
+  const pill=mys?`<span class="turn">Mystery-Runde</span>`:`<button class="pill" data-a="ask">${g.L===3&&!g.plus?"Weiter zu Spicy+":"Zur Mystery-Runde"}</button>`;
+  $("game").innerHTML=`<div class="top"><span class="lvl"><img class="stk" src="${p?IMG.p:IMG[g.L]}" alt="">${p?"Spicy+":LV[g.L]}</span><span class="meta" id="meta">${metaTxt()}</span><button class="ic" data-a="menu" aria-label="Menü">☰</button></div>
+  <div class="bar2"><span class="turn">${esc(nm(A))} ist dran</span>${pill}</div>
+  <div class="table">${seats}<img class="bottle now" id="bottle" src="${IMG.b}" alt="" style="--rot:${prevRot}deg"></div>
+  ${card}
+  <div class="acts" style="--n:${Math.min(2,btns.length)}">${btns.join("")}</div>`;
+  // Flasche: beim Drehen animiert, sonst ohne Animation an ihrem Platz
+  const bt=$("bottle");
+  if(couple()&&c&&c.B)g.rot=idx(c.B)*360/n;
+  if(c&&c.st==="spin")requestAnimationFrame(()=>requestAnimationFrame(()=>{bt.classList.remove("now");bt.style.setProperty("--rot",`${g.rot}deg`)}));
+  else bt.style.setProperty("--rot",`${g.rot}deg`);
+  prevRot=g.rot;
+}
+function metaTxt(){const g=S.g;return g.phase==="mys"?"Mystery":`${Math.floor(g.tms/60000)} Min<br>${g.spins} Drehungen`}
+function rEnd(){
+  const g=S.g,list=P().map(p=>({n:p.name,v:g.pts[p.id]})).sort((a,b)=>b.v-a.v);
+  let place=0;list.forEach((x,i)=>{if(i===0||x.v!==list[i-1].v)place=i+1;x.r=place});
+  const win=list.filter(x=>x.r===1);
+  $("end").innerHTML=`<div class="top"><span class="lvl"><img class="stk" src="${IMG.p}" alt="">Siegerehrung</span></div>
+  <h2>${win.map(x=>esc(x.n)).join(" & ")} ${win.length>1?"gewinnen gemeinsam":"gewinnt"}!</h2>
+  <ol class="rank list">${list.map(x=>`<li class="${x.r===1?"first":""}"><span class="pl-r">${x.r}.</span><span class="pl-n">${esc(x.n)}</span><span class="pl-p">${x.v} P</span></li>`).join("")}</ol>
+  <button class="btn pri" data-a="again">Nochmal mit denselben Leuten</button>
+  <button class="btn" data-a="new">Neues Spiel</button>`;
+}
+
+/* ---------- Fenster ---------- */
+function modal(html){$("mbox").innerHTML=html;$("modal").hidden=false;sync();const f=$("mbox").querySelector("button");if(f)f.focus()}
+function closeModal(){$("modal").hidden=true;sync();save()}
+const RULES=`<h2>So geht’s</h2><ul>
+<li><b>Ablauf:</b> Wer dran ist, tippt zuerst für die Aufgabe. Dann dreht die Flasche und bestimmt, mit wem. Fragen brauchen keine Flasche.</li>
+<li><b>Die Flasche</b> zeigt nur auf Personen, bei denen eure verdeckten Angaben und Tabus zur Aufgabe passen.</li>
+<li><b>Stufen:</b> Flirty, Prickelnd, Spicy, Spicy+. Ihr entscheidet, wann eine Stufe endet. Jede Stufe endet mit einer Mystery-Runde.</li>
+<li><b>Mystery-Runde:</b> Erst dreht die Flasche, die getroffene Person schließt die Augen, dann kommt die Aufgabe.</li>
+<li><b>Ausziehen:</b> Einmal pro Stufe wird jede Person von jemand anderem ausgezogen. Hier gibt es kein Passen.</li>
+<li><b>Kleidung:</b> Aufgaben gelten über der Kleidung. Was schon aus ist, geht auf die Haut.</li>
+<li><b>Punkte:</b> Aufgabe 2 für dich, 1 für die Partner:in. Frage 1. Mystery 3 und 2. In Spicy+ ohne Kleidung je +1. Passen 0.</li>
+<li><b>Ein Nein ist ein Nein.</b> Passen geht immer, außer beim Ausziehen.</li></ul>
+<button class="btn pri" data-a="close">Verstanden</button>`;
+function menu(){
+  modal(`<h2>Menü</h2>
+  <button class="btn" data-a="rules">Regeln</button>
+  <button class="btn" data-a="requery">${couple()?"Tabus ändern":"Angaben ändern (verdeckt)"}</button>
+  <button class="btn" data-a="finish">Spiel beenden, Siegerehrung</button>
+  <button class="btn" data-a="new">Neues Spiel</button>
+  <button class="btn pri" data-a="close">Zurück zum Spiel</button>`);
+}
+
+/* ---------- Eingaben ---------- */
+const ACT={
+  ed:v=>{S.ed=v;S.draft=v==="c"?S.draft.slice(0,2).concat(["",""]).slice(0,2):(S.draft.length>=3?S.draft:S.draft.concat(["","",""]).slice(0,3));S.screen="setup";save();render()},
+  home:()=>{S.screen="start";save();render()},
+  add:()=>{S.draft.push("");save();render();const ins=$("setup").querySelectorAll("input[data-i]");ins[ins.length-1].focus()},
+  rm:i=>{S.draft.splice(+i,1);save();render()},
+  max:l=>{S.max=+l;save();render()},
+  go:()=>{
+    if(!setupOk().ok)return;
+    const keep={};S.players.forEach(p=>keep[p.name]=p.id);
+    S.players=S.draft.map((n,i)=>({id:keep[n.trim()]||"p"+Date.now().toString(36)+i,name:n.trim()}));
+    const live=new Set(ids());
+    for(const k of Object.keys(S.want)){const[a,b]=k.split(">");if(!live.has(a)||!live.has(b))delete S.want[k]}
+    newGame();startQuery("first");
+  },
+  qstep:qStep,
+  tabedit:()=>{S.q.back="cons";S.q.step="tme";save();render()},
+  tab:(key,g)=>{const me=S.q.order[S.q.i],a=S[key][me]=S[key][me]||[];const i=a.indexOf(g);i<0?a.push(g):a.splice(i,1);save();render()},
+  want:(b,v)=>{S.want[S.q.order[S.q.i]+">"+b]=+v;save();render()},
+  play:()=>{S.screen="game";save();render()},
+  draw:()=>{if(S.g.card)return;draw();save();render()},
+  spin,done:()=>done(false),bonus:()=>done(true),pass,already,
+  mys:mysTap,reveal,
+  ask:()=>{if(S.g.card&&S.g.card.st==="spin")return;ask(false)},
+  mystery:()=>{closeModal();const g=S.g;if(g.card&&g.card.k!=="none"){toast("Erst den laufenden Zug beenden.");return}g.card=null;startMystery()},
+  goPlus:()=>{closeModal();const g=S.g;if(g.card&&g.card.k!=="none"){toast("Erst den laufenden Zug beenden.");return}g.card=null;goPlus()},
+  menu,close:closeModal,
+  rules:()=>modal(RULES),
+  requery:()=>{closeModal();const g=S.g;if(g.card&&g.card.st==="spin")return;if(g.card&&g.card.k==="none")g.card=null;startQuery("menu")},
+  finish:()=>{closeModal();sync();S.screen="end";save();render()},
+  new:()=>{if(!confirm("Neues Spiel starten? Der aktuelle Spielstand geht verloren."))return;closeModal();
+    const keep={draft:P().length?P().map(p=>p.name):S.draft,max:S.max,ed:S.ed};S=fresh();Object.assign(S,keep);save();render()},
+  again:()=>{S.adult=false;S.draft=P().map(p=>p.name);S.screen="setup";save();render()},
+};
+document.addEventListener("click",e=>{
+  const el=e.target.closest("[data-a]");if(!el||el.disabled)return;
+  const [k,...args]=el.dataset.a.split(":");if(ACT[k])ACT[k](...args);
+});
+document.addEventListener("input",e=>{
+  if(!e.target.matches("input[data-i]"))return;
+  S.draft[+e.target.dataset.i]=e.target.value;save();
+  const {dup,ok}=setupOk(),go=$("setup").querySelector('[data-a="go"]');if(go)go.disabled=!ok;$("dup").hidden=!dup;
+});
+document.addEventListener("change",e=>{if(e.target.id==="adult"){S.adult=e.target.checked;save();const go=$("setup").querySelector('[data-a="go"]');if(go)go.disabled=!setupOk().ok}});
+$("modal").addEventListener("click",e=>{if(e.target.id==="modal")closeModal()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("modal").hidden)closeModal()});
+document.addEventListener("visibilitychange",()=>{sync();save()});
+setInterval(()=>{if(S.screen!=="game"||!S.g)return;sync();save();checkPrompt();const m=$("meta");if(m)m.innerHTML=metaTxt()},15000);
+
+// Nach Neuladen mitten im Drehen: Ergebnis direkt zeigen
+if(S.g&&S.g.card&&S.g.card.st==="spin"){const c=S.g.card;c.st=S.g.phase==="mys"?"eyes":"ready";S.g.last[c.B]=S.g.ctr}
+if(S.g)prevRot=S.g.rot;
+render();
+window.SIU={get S(){return S},T,Q,okT,lp,GOF};
+}
+</script>
+</body>
+</html>
